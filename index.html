@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F3EE">
+<title>Физика среды и ОК — тест-тренажёр · 255 вопросов</title>
+<meta name="description" content="Тренажёр по тестам «Физика среды и ограждающие конструкции»: теплотехника, светотехника, акустика. Мгновенная проверка с пояснениями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE; --surface:#FFFFFF; --surface-2:#FDFCFA;
+  --ink:#1B1E24; --ink-2:#5B6170; --ink-3:#8A8F9C;
+  --line:#E5E0D4; --line-2:#D4CEC0;
+  --heat:#D9481F; --heat-soft:#FBE9E1;
+  --light:#C77E00; --light-soft:#FBF0D9;
+  --sound:#1F5EDD; --sound-soft:#E4EBFB;
+  --ok:#178A4C; --ok-soft:#E4F5EB;
+  --bad:#D22B2B; --bad-soft:#FCE9E7;
+  --acc:#D9481F; --acc-soft:#FBE9E1;
+  --disp:'Unbounded',system-ui,sans-serif;
+  --body:'Golos Text',system-ui,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--paper)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-3)}
+::selection{background:var(--acc-soft);color:var(--ink)}
+body{margin:0;font-family:var(--body);background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.bg-wash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(880px 480px at 88% -120px,var(--acc-soft),transparent 70%),
+             radial-gradient(600px 420px at -10% 110%,var(--acc-soft),transparent 70%)}
+.bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(245,243,238,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand svg{flex:none}
+.brand-name{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.07em;white-space:nowrap}
+.brand-sub{font-size:.68rem;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;flex:none;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:border-color .15s,color .15s,transform .12s,background .15s}
+.iconbtn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.iconbtn:active{transform:scale(.95)}
+#sndBtn{margin-left:auto}
+#sndBtn.muted{color:var(--ink-3)}
+
+/* ---------- layout / screens ---------- */
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:30px 20px 90px}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .35s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.narrow{max-width:720px;margin:0 auto}
+
+/* ---------- home ---------- */
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);transition:color .3s}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(1.45rem,4.2vw,2.25rem);line-height:1.18;margin:.55rem 0 .8rem}
+.lede{color:var(--ink-2);max-width:58ch;line-height:1.65;font-size:.97rem;margin:0}
+.lede b{color:var(--ok)} .lede i{color:var(--bad);font-style:normal;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0 14px}
+.scard{position:relative;text-align:left;padding:18px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:flex;flex-direction:column;gap:9px;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s,background .2s;animation:cardIn .45s ease both}
+.scard:nth-child(1){animation-delay:.04s}.scard:nth-child(2){animation-delay:.09s}
+.scard:nth-child(3){animation-delay:.14s}.scard:nth-child(4){animation-delay:.19s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,30,36,.07);border-color:var(--sc)}
+.scard.selected{border-color:var(--sc);background:var(--sc-soft);box-shadow:0 8px 22px rgba(27,30,36,.06)}
+.sicon{width:40px;height:40px;border-radius:12px;background:var(--sc-soft);color:var(--sc);display:grid;place-items:center;transition:background .2s}
+.scard.selected .sicon{background:var(--surface)}
+.sname{font-weight:700;font-size:1rem}
+.scount{font-size:.8rem;color:var(--ink-2)}
+.sbest{font-size:.72rem;font-weight:700;color:var(--sc);min-height:1.1em}
+.tick{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--sc);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;opacity:0;transform:scale(.4);transition:.18s}
+.scard.selected .tick{opacity:1;transform:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 18px;margin-bottom:16px}
+.trow{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.trow:last-child{border-bottom:none}
+.tlabel{flex:1;min-width:0}
+.tname{font-weight:600;font-size:.92rem}
+.tdesc{font-size:.76rem;color:var(--ink-2);margin-top:2px}
+.switch{position:relative;width:44px;height:26px;flex:none;cursor:pointer;display:block}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.switch .track{position:absolute;inset:0;background:#E3DED2;border-radius:99px;transition:background .2s}
+.switch .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch input:checked ~ .track{background:var(--acc)}
+.switch input:checked ~ .knob{left:21px}
+.switch input:focus-visible ~ .track{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;cursor:pointer;font-weight:700;border-radius:14px;transition:transform .15s,filter .15s,background .25s,border-color .15s,color .15s}
+.btn:active{transform:scale(.985)}
+.btn-start{width:100%;padding:16px;font-size:1rem;background:var(--acc);color:#fff;box-shadow:0 10px 26px rgba(27,30,36,.12)}
+.btn-start:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-start .arr{transition:transform .15s}
+.btn-start:hover .arr{transform:translateX(4px)}
+.hint{margin-top:15px;text-align:center;font-size:.75rem;color:var(--ink-2);line-height:2}
+kbd{background:#EFEBE1;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.72rem;font-weight:600}
+.foot{margin-top:34px;text-align:center;font-size:.72rem;color:var(--ink-3)}
+
+/* ---------- quiz ---------- */
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 15px;border-radius:99px;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:.8rem;transition:background .3s,color .3s}
+.qstats{margin-left:auto;display:flex;gap:8px}
+.stat{padding:7px 13px;border-radius:99px;font-weight:700;font-size:.82rem;display:inline-flex;gap:6px;align-items:center;transition:transform .15s}
+.stat.bump{animation:bump .3s ease}
+@keyframes bump{50%{transform:scale(1.14)}}
+.stat.ok{background:var(--ok-soft);color:var(--ok)}
+.stat.bad{background:var(--bad-soft);color:var(--bad)}
+.stat.neutral{background:#EFEAE0;color:var(--ink-2)}
+.trackbar{height:6px;background:#EAE5DA;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.fill{height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .35s ease,background .3s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 32px rgba(27,30,36,.05)}
+.qcard.anim{animation:qIn .28s ease both}
+@keyframes qIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.qmeta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:11px}
+.qnum{font-family:var(--disp);font-weight:700;font-size:.84rem;letter-spacing:.05em;color:var(--acc);transition:color .3s;white-space:nowrap}
+.qorig{font-size:.72rem;color:var(--ink-3);text-align:right}
+.qtext{font-size:clamp(1.07rem,2.6vw,1.28rem);font-weight:600;line-height:1.5;margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:.95rem;line-height:1.45;color:var(--ink);transition:border-color .15s,background .15s,transform .12s,opacity .25s}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--acc-soft);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.onum{flex:none;width:26px;height:26px;border-radius:8px;background:#EFEAE0;color:var(--ink-2);font-weight:700;font-size:.8rem;display:grid;place-items:center;transition:background .15s,color .15s;margin-top:1px}
+.otext{flex:1;min-width:0}
+.omark{flex:none;width:22px;height:22px;display:grid;place-items:center;font-weight:800;font-size:1rem;opacity:0;transition:opacity .15s;margin-top:2px}
+.opt.is-correct{border-color:var(--ok);background:var(--ok-soft);animation:okPulse .8s ease-out}
+.opt.is-correct .onum{background:var(--ok);color:#fff}
+.opt.is-correct .omark{opacity:1;color:var(--ok)}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-soft);animation:shake .4s ease}
+.opt.is-wrong .onum{background:var(--bad);color:#fff}
+.opt.is-wrong .omark{opacity:1;color:var(--bad)}
+.opt.is-dim{opacity:.5}
+@keyframes okPulse{0%{box-shadow:0 0 0 0 rgba(23,138,76,.4)}100%{box-shadow:0 0 0 16px rgba(23,138,76,0)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.reveal-in{overflow:hidden;min-height:0}
+.reveal:not(.show) .reveal-in{visibility:hidden}
+.reveal.show{grid-template-rows:1fr}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.fb.good{background:var(--ok-soft);border-color:#BFE3CC}
+.fb.bad{background:var(--bad-soft);border-color:#F2C4BE}
+.fb-status{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem}
+.fb.good .fb-status{color:var(--ok)} .fb.bad .fb-status{color:var(--bad)}
+.fb-ic{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.fb.good .fb-ic{background:var(--ok)} .fb.bad .fb-ic{background:var(--bad)}
+.fb-correct{margin-top:9px;font-weight:600;font-size:.9rem;line-height:1.5}
+.fb-exp{margin-top:8px;font-size:.88rem;line-height:1.6;color:#3F4552}
+.fb-exp b{color:var(--ink)}
+.nextrow{margin-top:14px;display:flex;justify-content:flex-end}
+.btn-next{background:var(--ink);color:#fff;padding:13px 24px;font-size:.95rem}
+.btn-next:hover{background:#2B2F38;transform:translateY(-1px)}
+.btn-next .arr{transition:transform .15s}
+.btn-next:hover .arr{transform:translateX(3px)}
+
+/* ---------- result ---------- */
+.rwrap{max-width:720px;margin:0 auto;text-align:center}
+.ringwrap{position:relative;width:172px;height:172px;margin:6px auto 4px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#EAE5DA;stroke-width:10}
+.ring-fill{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,.8,.3,1),stroke .4s}
+.ringpct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.9rem;color:var(--acc);transition:color .4s}
+.verdict{font-family:var(--disp);font-size:1.3rem;font-weight:700;margin:8px 0 5px}
+.rsub{color:var(--ink-2);font-size:.92rem;line-height:1.6;margin:0}
+.record{display:inline-flex;gap:6px;align-items:center;margin-top:12px;padding:7px 15px;border-radius:99px;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:.78rem;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.rstats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.breakdown{background:var(--surface);border:1px solid var(--line);border-radius:18px;text-align:left;margin:18px 0;padding:15px 18px}
+.bd-title{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.brow{display:grid;grid-template-columns:112px 1fr 62px;gap:12px;align-items:center;padding:7px 0;font-size:.85rem;font-weight:600}
+.btrack{height:8px;background:#EAE5DA;border-radius:99px;overflow:hidden}
+.bfill{height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.bval{text-align:right;color:var(--ink-2);font-weight:600}
+.ractions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+.btn-again{background:var(--acc);color:#fff;padding:13px 24px;font-size:.93rem}
+.btn-again:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-retry{background:var(--bad-soft);color:var(--bad);border:1.5px solid #F2C4BE;padding:12px 22px;font-size:.93rem}
+.btn-retry:hover{background:#F9DCD8;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:12px 22px;font-size:.93rem}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+.review{text-align:left;margin-top:28px}
+.review h3{font-family:var(--disp);font-size:.92rem;font-weight:700;margin:0 0 12px}
+details.rev{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.rev summary{padding:13px 16px;cursor:pointer;font-weight:600;font-size:.89rem;line-height:1.5;display:flex;gap:10px;align-items:flex-start;list-style:none}
+details.rev summary::-webkit-details-marker{display:none}
+details.rev summary::after{content:'▾';margin-left:auto;flex:none;color:var(--ink-3);transition:transform .2s}
+details.rev[open] summary::after{transform:rotate(180deg)}
+.revn{flex:none;font-family:var(--disp);font-size:.66rem;font-weight:700;color:var(--bad);background:var(--bad-soft);padding:4px 8px;border-radius:8px;margin-top:1px}
+.revbody{padding:0 16px 14px;font-size:.86rem;line-height:1.55}
+.revline{margin:4px 0}
+.revline.bad{color:var(--bad)}
+.revline.ok{color:var(--ok);font-weight:600}
+.revexp{color:var(--ink-2);margin-top:7px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px}
+.scrim{position:absolute;inset:0;background:rgba(23,25,30,.45)}
+.mcard{position:relative;background:var(--surface);border-radius:18px;padding:22px;max-width:340px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.22);animation:pop .22s ease}
+.mcard h3{margin:0 0 6px;font-size:1.05rem}
+.mcard p{margin:0;color:var(--ink-2);font-size:.88rem;line-height:1.55}
+.mrow{display:flex;gap:10px;margin-top:18px}
+.mrow .btn{flex:1;padding:11px 10px;font-size:.9rem}
+.btn-danger{background:var(--bad);color:#fff}
+.btn-danger:hover{filter:brightness(1.08)}
+
+@media (max-width:640px){
+  main{padding:22px 14px 70px}
+  .cards{grid-template-columns:1fr}
+  .qcard{padding:18px 16px}
+  .nextrow .btn-next{width:100%}
+  .ractions .btn{width:100%}
+  .brand-sub{display:none}
+  .brow{grid-template-columns:96px 1fr 56px}
+}
+@media (hover:none){.kbd-hint{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bg-wash" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1B1E24"/>
+        <path d="M9 13v6" stroke="#F0653C" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M16 8.5v15" stroke="#F5A623" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M23 11.5v9" stroke="#5B8DEF" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">ФИЗИКА СРЕДЫ</div>
+        <div class="brand-sub">и ограждающие конструкции · тест-тренажёр</div>
+      </div>
+    </div>
+    <button class="iconbtn" id="sndBtn" type="button" aria-pressed="true" aria-label="Выключить звук" title="Звук вкл/выкл">
+      <svg id="sndOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
+      <svg id="sndOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <section class="screen active" id="scrHome">
+    <div class="eyebrow">КубГТУ · Строительство · 255 вопросов</div>
+    <h1>Проверь себя по&nbsp;физике среды</h1>
+    <p class="lede">Вопросы идут по очереди, как в твоём файле с тестами. Верный ответ подсветится <b>зелёным</b>, ошибка — <i>красным</i>, и ты сразу увидишь пояснение к правильному ответу.</p>
+
+    <div class="cards" role="radiogroup" aria-label="Выбор раздела">
+      <button class="scard selected" type="button" role="radio" aria-checked="true" data-sec="heat" style="--sc:#D9481F;--sc-soft:#FBE9E1">
+        <span class="tick">✓</span>
+        <span class="sicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v6"/></svg></span>
+        <span class="sname">Теплотехника</span>
+        <span class="scount">90 вопросов · №1–90</span>
+        <span class="sbest" data-best="heat"></span>
+      </button>
+      <button class="scard" type="button" role="radio" aria-checked="false" data-sec="light" style="--sc:#C77E00;--sc-soft:#FBF0D9">
+        <span class="tick">✓</span>
+        <span class="sicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <span class="sname">Светотехника</span>
+        <span class="scount">50 вопросов · №91–140</span>
+        <span class="sbest" data-best="light"></span>
+      </button>
+      <button class="scard" type="button" role="radio" aria-checked="false" data-sec="sound" style="--sc:#1F5EDD;--sc-soft:#E4EBFB">
+        <span class="tick">✓</span>
+        <span class="sicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>
+        <span class="sname">Акустика</span>
+        <span class="scount">115 вопросов · №141–255</span>
+        <span class="sbest" data-best="sound"></span>
+      </button>
+      <button class="scard" type="button" role="radio" aria-checked="false" data-sec="all" style="--sc:#1B1E24;--sc-soft:#ECE8DF">
+        <span class="tick">✓</span>
+        <span class="sicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="sname">Все разделы</span>
+        <span class="scount">255 вопросов · полный прогон</span>
+        <span class="sbest" data-best="all"></span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="trow">
+        <div class="tlabel"><div class="tname">Перемешать вопросы</div><div class="tdesc">Случайный порядок вместо порядка из файла</div></div>
+        <label class="switch"><input type="checkbox" id="togQ"><span class="track"></span><span class="knob"></span></label>
+      </div>
+      <div class="trow">
+        <div class="tlabel"><div class="tname">Перемешать варианты ответов</div><div class="tdesc">Чтобы не запоминать номера правильных ответов</div></div>
+        <label class="switch"><input type="checkbox" id="togO"><span class="track"></span><span class="knob"></span></label>
+      </div>
+      <div class="trow">
+        <div class="tlabel"><div class="tname">Пояснение после каждого ответа</div><div class="tdesc">По умолчанию пояснение показывается только при ошибке</div></div>
+        <label class="switch"><input type="checkbox" id="togE"><span class="track"></span><span class="knob"></span></label>
+      </div>
+    </div>
+
+    <button class="btn btn-start" id="startBtn" type="button">Начать · <span id="startCount">90 вопросов</span> <span class="arr">→</span></button>
+    <div class="hint kbd-hint"><kbd>1</kbd>–<kbd>4</kbd> — выбрать ответ &nbsp;·&nbsp; <kbd>Enter</kbd> — дальше</div>
+    <div class="foot">Вопросы и ответы — из файла «Тесты_Физика среды и ОК.pdf» · прогресс сохраняется в браузере</div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="screen" id="scrQuiz">
+    <div class="narrow">
+      <div class="qbar">
+        <button class="iconbtn" id="backBtn" type="button" aria-label="Выйти в меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="chip" id="chipSec">Теплотехника</span>
+        <div class="qstats">
+          <span class="stat ok" id="statOk">✓ 0</span>
+          <span class="stat bad" id="statBad">✕ 0</span>
+        </div>
+      </div>
+      <div class="trackbar" role="progressbar" id="progTrack" aria-label="Прогресс теста" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="progFill"></div></div>
+
+      <div class="qcard" id="qCard">
+        <div class="qmeta">
+          <span class="qnum" id="qNum">01 / 90</span>
+          <span class="qorig" id="qOrig">№ 1 в файле</span>
+        </div>
+        <h2 class="qtext" id="qText"></h2>
+        <div class="opts" id="opts" role="group" aria-label="Варианты ответа"></div>
+
+        <div class="reveal" id="reveal">
+          <div class="reveal-in">
+            <div class="fb" id="fb">
+              <div class="fb-status"><span class="fb-ic" id="fbIc">✓</span><span id="fbStatusText">Верно!</span></div>
+              <div class="fb-correct" id="fbCorrect"></div>
+              <div class="fb-exp" id="fbExp"><b>Пояснение.</b> <span id="fbExpText"></span></div>
+            </div>
+            <div class="nextrow">
+              <button class="btn btn-next" id="nextBtn" type="button">Дальше <span class="arr">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hint kbd-hint"><kbd>1</kbd>–<kbd>4</kbd> — ответ &nbsp;·&nbsp; <kbd>Enter</kbd> — дальше</div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen" id="scrResult">
+    <div class="rwrap">
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ringpct" id="resPct">0%</div>
+      </div>
+      <h2 class="verdict" id="resVerdict">Отлично!</h2>
+      <p class="rsub" id="resSub"></p>
+      <div><span class="record" id="resRecord" hidden>★ Новый рекорд!</span></div>
+      <div class="rstats">
+        <span class="stat ok" id="rStatOk">✓ 0</span>
+        <span class="stat bad" id="rStatBad">✕ 0</span>
+        <span class="stat neutral" id="rStatTime">время 0:00</span>
+      </div>
+      <div class="breakdown" id="breakdown" hidden>
+        <div class="bd-title">По разделам</div>
+        <div id="bdRows"></div>
+      </div>
+      <div class="ractions">
+        <button class="btn btn-again" id="againBtn" type="button">Пройти ещё раз</button>
+        <button class="btn btn-retry" id="retryBtn" type="button">Работа над ошибками</button>
+        <button class="btn btn-ghost" id="menuBtn" type="button">В меню</button>
+      </div>
+      <div class="review" id="review" hidden>
+        <h3 id="revCount">Разбор ошибок</h3>
+        <div id="revList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="scrim" id="mScrim"></div>
+  <div class="mcard">
+    <h3 id="mTitle">Выйти в меню?</h3>
+    <p>Прогресс текущего теста не сохранится.</p>
+    <div class="mrow">
+      <button class="btn btn-ghost" id="mStay" type="button">Остаться</button>
+      <button class="btn btn-danger" id="mQuit" type="button">Выйти</button>
+    </div>
+  </div>
+</div>
+
+<div class="sr-only" aria-live="polite" id="live"></div>
+<noscript><p style="text-align:center;padding:20px">Для работы тренажёра нужен включённый JavaScript.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+/* ==================== ДАННЫЕ: [вопрос, [4 варианта], № верного (1–4), пояснение] ==================== */
+var HEAT=[
+["Теплота — это…",["любой процесс обмена энергией между телами, осуществляющийся при непосредственном взаимодействии либо между молекулами и атомами этих тел","процесс, возникающий в твёрдых материалах независимо от их структуры; возникает всегда, когда имеется разность температур, и количество переносимого тепла пропорционально ей","изменение энергии тела в процессе теплообмена","процесс, происходящий только тогда, когда энергетический уровень потенциала переноса выше энергетического уровня сопротивления переносу структуры конструкции"],3,"Теплота — это энергия, которую тело получает или отдаёт при теплообмене. Вариант 1 описывает теплообмен, вариант 2 — теплопроводность."],
+["… — представляет собой отношение действительной и максимальной упругостей водяного давления (парциальных давлений)",["абсолютная влажность","заморозки","влажность воздуха","относительная влажность"],4,"Относительная влажность φ = e/E·100% — отношение фактического парциального давления пара к максимальному при данной температуре."],
+["Количество влаги в 1 м³ воздуха называют…",["абсолютной влажностью","точкой росы","относительной влажностью","заморозками"],1,"Абсолютная влажность — масса водяного пара в 1 м³ воздуха, г/м³."],
+["Единица измерения пористости материала (p)",["кг/м³","м³","%","кг/м"],3,"Пористость — доля объёма пор в материале, выражается в процентах."],
+["Единица измерения влажности материала по массе (w)",["кг/м³","г","%","м³"],3,"Влажность по массе — отношение массы воды к массе сухого материала, в %."],
+["Единица измерения влажности материала по объёму (w)",["кг/м³","кг","%","м³"],3,"Влажность по объёму — отношение объёма воды к объёму материала, тоже в %."],
+["Единица измерения плотности материала (ρ)",["кг/м³","м³","%","кг"],1,"Плотность ρ = m/V, кг/м³."],
+["Единица измерения плотности скелета материала (ρ)",["кг/м³","м³","%","кг"],1,"Плотность скелета (твёрдой составляющей материала) также измеряется в кг/м³."],
+["Представляется содержанием в материале химически свободной воды по массе",["пористость","влажность","плотность","теплопроводность"],2,"Влажность — содержание химически свободной воды в материале."],
+["… — способность материалов поглощать (отдавать) тепло при повышении (понижении) температуры окружающего воздуха",["влажность","анизотропность","температура","теплоёмкость"],4,"Теплоёмкость — способность материала накапливать тепло при нагреве и отдавать при охлаждении."],
+["Степень теплопроводности материала характеризуется величиной…",["коэффициента теплопередачи","коэффициента теплопроводности","коэффициента теплоусвоения материала ограждения","коэффициента тепловосприятия материала ограждения"],2,"Степень теплопроводности оценивают коэффициентом теплопроводности λ, Вт/(м·°С)."],
+["Свойство материала отдавать теплоту в окружающую среду в форме лучистой энергии — это…",["тепловое распространение","тепловое выделение","тепловое излучение","тепловое лучеиспускание"],3,"Отдача теплоты лучистой энергией называется тепловым излучением."],
+["Теплообмен движущимися массами воздуха у нагретых или охлаждённых поверхностей — это…",["тепловое излучение","конвекция","теплопередача","теплопроводность"],2,"Конвекция — перенос теплоты движущимися массами воздуха или жидкости."],
+["Свойство ограждающей конструкции сохранять относительное постоянство температуры внутренней поверхности при периодических изменениях температуры воздуха и колебаниях теплового потока — это…",["теплоустойчивость","теплообмен","теплопередача","теплопроводность"],1,"Теплоустойчивость — способность ограждения ограничивать колебания температуры внутренней поверхности."],
+["Вид влаги, который увлажняет внутреннюю поверхность в помещениях с повышенной влажностью — это…",["строительная","атмосферная","конденсационная","парообразная"],3,"Конденсационная влага выпадает на внутренних поверхностях, когда их температура ниже точки росы."],
+["Вид влаги, который проникает сквозь ограждения отапливаемых помещений и при неблагоприятных условиях конденсирует в их толще — это…",["технологическая","грунтовая","атмосферная","парообразная"],4,"Парообразная влага проникает сквозь ограждение вместе с водяным паром и конденсируется в его толще."],
+["… — процесс поглощения влаги из воздуха",["конденсат","десорбция","сорбция","анизотропность"],3,"Сорбция — поглощение влаги из воздуха; обратный процесс — десорбция."],
+["Инфильтрация — это…",["проникновение в помещение холодного воздуха","проникновение в помещение тёплого воздуха","выветривание из помещения холодного воздуха","выветривание из помещения тёплого воздуха"],1,"Инфильтрация — проникновение холодного наружного воздуха через неплотности ограждений."],
+["Оптимальная относительная влажность воздуха в помещении",["50–60%","30–40%","40–50%","60–70%"],1,"Оптимальная относительная влажность воздуха в помещении — 50–60%."],
+["Вид теплопередачи, который имеет место, когда тело нагревается на солнце?",["химическая реакция","теплопроводность","тепловая радиация","тепловые потоки и тепловая конвекция"],3,"Солнце нагревает тела тепловой радиацией — лучистым теплообменом."],
+["Чем выше сопротивление теплопередаче R конструкции, тем…",["хуже её теплоизолирующая способность","больше тепловой энергии она пропускает","R не влияет на теплоизолирующую способность","лучше её теплоизолирующая способность"],4,"Чем выше R, тем меньше потери тепла и лучше теплоизоляция."],
+["Теплоустойчивость наружных ограждающих конструкций выше, если…",["слой теплоизоляции расположен с внутренней стороны стены","слой теплоизоляции расположен с внешней стороны стены","слой теплоизоляции расположен в средней части стены","безразлично, в каком месте стены расположен слой теплоизоляции"],1,"При утеплении изнутри внутрь помещения обращён массивный слой с большим теплоусвоением — теплоустойчивость выше."],
+["Теплоизоляционный и пароизоляционный слой в наружной ограждающей конструкции следует располагать так:",["теплоизоляционный слой с более холодной стороны, пароизоляционный — с более тёплой","теплоизоляционный слой с более тёплой стороны, пароизоляционный — с более холодной","оба слоя с холодной стороны","оба слоя с тёплой стороны"],1,"Утеплитель — с холодной стороны, пароизоляция — с тёплой, чтобы пар не конденсировался в утеплителе."],
+["Какой из перечисленных материалов обладает максимальной паропроницаемостью?",["металлы и пеностекло","волокнистые теплоизоляционные материалы","битумный рулонный материал","стеновой кирпич"],2,"Волокнистые утеплители (например, минеральная вата) хорошо пропускают водяной пар."],
+["Какой из перечисленных материалов обладает минимальной паропроницаемостью?",["волокнистые теплоизоляционные материалы","битумный рулонный материал","металлы и пеностекло","стеновой кирпич"],3,"Металлы и пеностекло практически паронепроницаемы."],
+["Относительная влажность воздуха — это…",["отношение существующего содержания пара к максимально возможному содержанию пара","отношение максимально возможного содержания пара к существующему содержанию пара","фактическая масса воды, накопившаяся в воздухе независимо от температуры","максимально возможное содержание пара"],1,"φ = e/E — существующее содержание пара к максимально возможному при данной температуре."],
+["Абсолютная влажность воздуха — это…",["отношение существующего содержания пара к максимально возможному содержанию пара","отношение максимально возможного содержания пара к существующему содержанию пара","максимально возможное содержание пара","фактическая масса воды, накопившаяся в воздухе независимо от температуры"],4,"Абсолютная влажность — фактическая масса водяного пара в воздухе."],
+["Степень континентальности климата характеризуется…",["разностью давлений между самым холодным и самым тёплым месяцем","разностью температур между самым холодным и самым тёплым месяцем","разностью между дневной и ночной температурой","отношением продолжительности дня к продолжительности ночи"],2,"Континентальность климата оценивают годовой амплитудой среднемесячных температур."],
+["Температура 0°C по шкале Кельвина равна",["−373°К","273°К","0°К","∞"],2,"T(К) = t(°C) + 273, значит 0°C = 273 К."],
+["Температура 0°К по шкале Цельсия составляет",["−27,3°C","−273°C","27,3°C","0°C"],2,"0 К — абсолютный ноль, это −273°C."],
+["Чем меньше теплопроводность материала, тем…",["хуже теплоизоляция","лучше теплоизоляция","меньше сопротивление теплопередаче","ниже температура"],2,"Малая λ означает малый тепловой поток — материал лучше держит тепло."],
+["Чем выше теплопроводность материала, тем…",["хуже теплоизоляция","лучше теплоизоляция","выше сопротивление теплопередаче","выше температура"],1,"Высокая λ — материал быстро проводит тепло, теплоизоляция хуже."],
+["Единица измерения количества тепла",["ватт","ньютон","градус","джоуль"],4,"Количество теплоты измеряется в джоулях (Дж)."],
+["Какой параметр определяется как отношение толщины отдельного слоя к его коэффициенту теплопроводности?",["сопротивление теплопередаче","сопротивление теплообмену","коэффициент теплопередачи","сопротивление теплообмену"],1,"R = δ/λ — сопротивление теплопередаче отдельного слоя."],
+["Какой параметр определяется как отношение колебания теплового потока к амплитуде колебания температуры на внутренней поверхности ограждения?",["коэффициент теплопроводности","коэффициент теплопередачи","коэффициент теплоусвоения внутренней поверхности ограждения","коэффициент теплоусвоения материала ограждения"],3,"Это коэффициент теплоусвоения внутренней поверхности ограждения."],
+["Отношение толщины отдельного слоя ограждения к коэффициенту теплопроводности материала слоя называется…",["приведённым сопротивлением теплопередаче","сопротивлением теплопереходу","сопротивлением тепловосприятия","термическим сопротивлением"],4,"δ/λ — термическое сопротивление слоя; общее сопротивление теплопередаче включает ещё сопротивления теплообмена поверхностей."],
+["Какой параметр определяет количество теплоты в Дж для поднятия температуры материала массой 1 кг на 1°С?",["удельная теплоёмкость","плотность","коэффициент теплопроницания","коэффициент теплообмена"],1,"Удельная теплоёмкость c, Дж/(кг·°С)."],
+["Для сохранения ощущения комфорта в помещении при увеличении температуры относительная влажность воздуха должна…",["повышаться","оставаться неизменной","стать нулевой","понижаться"],4,"При росте температуры комфорт сохраняется при более низкой относительной влажности."],
+["Непревышения максимально допустимой потребности в энергии на отопление требует метод…",["метод по ограждающим конструкциям","метод теплопоступлений","метод энергетического баланса","метод балансировки"],3,"Ограничение энергопотребления на отопление проверяется методом энергетического баланса."],
+["При повышении температуры размеры конструкционных элементов…",["увеличиваются","уменьшаются","остаются неизменными","колеблются"],1,"При нагреве тела расширяются — размеры увеличиваются."],
+["При понижении температуры размеры конструкционных элементов…",["увеличиваются","остаются неизменными","уменьшаются","колеблются"],3,"При охлаждении тела сжимаются — размеры уменьшаются."],
+["Отношение существующего содержания пара к максимально возможному содержанию пара — это…",["относительная сухость","абсолютная влажность","абсолютная сухость","относительная влажность"],4,"Это определение относительной влажности."],
+["Фактическая масса воды, накопившаяся в воздухе — это…",["относительная влажность","относительная сухость","абсолютная влажность","абсолютная сухость"],3,"Это абсолютная влажность воздуха."],
+["Свойство ограждения сохранять постоянство или ограничивать колебания температуры на внутренних поверхностях называется…",["теплоусвояемость","теплоустойчивость","теплопроводность","теплоёмкость"],2,"Теплоустойчивость — постоянство температуры внутренних поверхностей при колебаниях теплового потока."],
+["Число периодических тепловых волн, располагающихся в толще ограждения, определяется безразмерной величиной D, называемой…",["теплопроводность","показатель тепловой инерции ограждения","теплоустойчивость","теплоусвояемость"],2,"D = R·s — показатель тепловой инерции ограждения."],
+["С повышением величины показателя тепловой инерции ограждения D его теплоустойчивость…",["возрастает","понижается","не меняется","колеблется"],1,"Чем больше D, тем сильнее затухают колебания температуры и выше теплоустойчивость."],
+["Показатель тепловой инерции ограждения D характеризует…",["степень теплопроводности ограждения","количество тепловых волн, располагаемых в ограждении","месторасположение слоя резких колебаний в ограждении","величину коэффициента теплоусвоения внутренней поверхности ограждения"],2,"D показывает, сколько тепловых волн укладывается в толще ограждения."],
+["Изменение теплового потока на поверхности ограждения при амплитуде колебания температуры этой поверхности, равной 1°С — это…",["коэффициент теплоусвоения","коэффициент теплопроводности","коэффициент теплопередачи","коэффициент тепловой инерции"],1,"Коэффициент теплоусвоения s — колебание теплового потока при амплитуде колебаний температуры поверхности 1°С."],
+["Численное значение коэффициента теплоусвоения зависит от…",["абсолютной температуры","влажности","давления","периода колебания температуры"],4,"s зависит от периода колебаний температуры (для суточного периода T = 24 ч)."],
+["На коэффициент теплоусвоения поверхности ограждения решающее влияние оказывает материал, который непосредственно прилегает к…",["внутренней поверхности ограждения","арматуре","наружной поверхности ограждения","потолку"],1,"Решающее влияние оказывают слои, прилегающие к внутренней поверхности ограждения."],
+["Чему равен показатель тепловой инерции для слоя резких колебаний?",["0","1","10","∞"],2,"За слой резких колебаний принимают слой, в котором суммарная тепловая инерция достигает D ≥ 1."],
+["Сопротивление, оказываемое фильтрации воздуха ограждающей конструкцией в целом или её отдельными слоями, называют…",["сопротивление теплопередаче","сопротивление теплопереносу","сопротивление воздухопроницаемости ограждения","воздухопроводность"],3,"Это сопротивление воздухопроницанию ограждения."],
+["К преимуществам пористых материалов относится…",["хорошая теплозащита","малая прочность на сжатие и растяжение","высокая водопроницаемость","капиллярность"],1,"Поры заполнены воздухом с малой λ — пористые материалы хорошо защищают от холода."],
+["К недостаткам пористых материалов относится…",["лёгкие","водопроницаемость","звукопоглощение","воздухо- и влагообмен"],2,"Пористые материалы легко пропускают и впитывают воду — это их недостаток."],
+["Против чего предпринимаются меры гидроизоляции и пароизоляции?",["переохлаждение внутри помещения","повышенный уровень шума","понижение температуры","проникновение воды и водяного пара в ограждающую конструкцию"],4,"Гидро- и пароизоляция защищают конструкцию от проникновения воды и водяного пара."],
+["С повышением температуры максимальное влагосодержание воздуха…",["увеличивается","понижается","не изменяется","стремится к нулю"],1,"Тёплый воздух вмещает больше пара — максимальное влагосодержание растёт."],
+["Температура, при которой воздух начинает выделять влагу в форме воды",["критическая точка","тройная точка","абсолютный ноль","точка росы"],4,"Точка росы — температура, при которой пар насыщается и начинает конденсироваться."],
+["При увлажнении материала его теплоизолирующая способность…",["повышается","снижается","не изменяется","колеблется"],2,"Вода проводит тепло гораздо лучше воздуха в порах — увлажнение ухудшает теплоизоляцию."],
+["Отношение толщины отдельного слоя к его коэффициенту теплопроводности",["сопротивление теплообмену","коэффициент теплопередачи","сопротивление теплопередаче","сопротивление теплообмену"],3,"δ/λ — сопротивление теплопередаче слоя."],
+["Полная передача тепловой энергии из воздушного пространства через строительную конструкцию в воздушное пространство за конструкцией — это…",["сопротивление теплообмену","общее сопротивление теплопередаче","коэффициент теплообмена","общий коэффициент теплопередачи"],4,"Полную передачу тепла «воздух → конструкция → воздух» характеризует общий коэффициент теплопередачи k = 1/R₀."],
+["Экономия энергии увеличивается, если общее сопротивление теплопередаче…",["возрастает","уменьшается","не меняется","стремится к нулю"],1,"Больше R₀ — меньше теплопотери — больше экономия энергии."],
+["Экономия энергии увеличивается, если общий коэффициент теплопередачи…",["возрастает","уменьшается","не меняется","стремится к нулю"],2,"k = 1/R₀: чем меньше коэффициент, тем меньше потери тепла."],
+["Общее сопротивление теплопередаче от термического сопротивления отличается…",["учётом влагообмена между поверхностями стен и прилегающим воздухом","учётом электросопротивления конструкции","учётом теплообмена между поверхностями стен и прилегающим воздухом","учётом внутреннего потенциала конструкции"],3,"R₀ = Rв + ΣR + Rн — дополнительно учтён теплообмен поверхностей с прилегающим воздухом."],
+["Теплоизолирующая способность конструкции при возрастании её сопротивления теплопередаче…",["уменьшается","не изменяется","колеблется","увеличивается"],4,"Рост сопротивления теплопередаче улучшает теплоизоляцию."],
+["Теплоизолирующая способность конструкции при возрастании её общего коэффициента теплопередачи?",["уменьшается","увеличивается","не изменяется","колеблется"],1,"Коэффициент теплопередачи обратен сопротивлению: чем он больше, тем хуже теплоизоляция."],
+["Какая скорость воздуха в помещении соответствует условиям комфорта?",["≤ 0,2 м/с","≥ 0,2 м/с","≥ 1 м/с","≤ 1 м/с"],1,"Комфортная подвижность воздуха в помещении — не более 0,2 м/с."],
+["Обобщённой графической информацией о ветре по румбам является…",["спектр","роза ветров","вектор","зюйд"],2,"Роза ветров — графическое распределение ветров по румбам."],
+["Атмосферное давление зависит от…",["нагрева поверхности Земли","облачности","скорости ветра","уровня осадков"],1,"Неравномерный нагрев поверхности Земли создаёт разности атмосферного давления."],
+["Допустимый температурный перепад между расчётной температурой воздуха и температурой внутренней поверхности наружных стен жилых помещений составляет",["1°С","2°С","4°С","5°С"],3,"Для наружных стен жилых помещений допустимый перепад Δt = 4°С."],
+["Какова максимальная влажность воздуха?",["0%","50%","100%","273%"],3,"Максимальная относительная влажность — 100% (насыщение)."],
+["Пароизоляционный слой располагают…",["с наружной стороны ограждающей конструкции","в центральной части ограждающей конструкции","с внутренней стороны ограждающей конструкции","в нём нет необходимости"],3,"Пароизоляцию размещают с внутренней (тёплой) стороны, чтобы пар не входил в конструкцию."],
+["Сопротивление теплопередаче отдельных слоёв конструкции должно…",["уменьшаться изнутри наружу (должно быть меньше снаружи)","увеличиваться снаружи вовнутрь (должно быть меньше снаружи)","увеличиваться изнутри наружу (должно быть больше снаружи)","оставаться постоянным"],3,"Сопротивление слоёв должно расти изнутри наружу, чтобы пар свободно выходил наружу."],
+["Перенос теплоты движущимися массами газа или жидкости",["теплопередача конвекцией","теплопередача радиацией","теплопередача теплопроводностью","не существует"],1,"Конвекция — перенос теплоты движущимися массами газа или жидкости."],
+["Энергия, доставляемая за единицу времени на поверхность тела падающими на неё электромагнитными волнами",["энергетическая светимость","лучеиспускательная способность","спектральная плотность","поток теплового излучения"],4,"Это поток теплового излучения — падающая лучистая энергия."],
+["Сопротивление теплопередаче от термического сопротивления отличается…",["учётом влагообмена между поверхностями стен и прилегающим воздухом","учётом электросопротивления конструкции","учётом внутреннего потенциала конструкции","учётом теплообмена между поверхностями стен и прилегающим воздухом"],4,"Сопротивление теплопередаче учитывает теплообмен поверхностей с прилегающим воздухом."],
+["Какая скорость воздуха в помещении соответствует условиям комфорта?",["≤ 0,2 м/с","≥ 0,2 м/с","≥ 1 м/с","≤ 2 м/с"],1,"Условиям комфорта соответствует скорость воздуха до 0,2 м/с."],
+["Что показывает точка росы?",["численное значение относительной влажности","температуру, при которой кипит вода","температуру, при которой водяной пар становится насыщенным","температуру, при которой вода находится одновременно в трёх агрегатных состояниях"],3,"Точка росы — температура насыщения водяного пара, начало конденсации."],
+["Многолетний режим погоды называется…",["климатом","микроклиматом","влажностью","температурой"],1,"Климат — многолетний режим погоды."],
+["Перемещение воздуха вследствие неравномерного распределения атмосферного давления по земной поверхности, обусловленное неравномерным нагревом подстилающей поверхности",["муссоны","полярные воздушные течения","ветер","тайфуны"],3,"Ветер — движение воздуха из области высокого давления в область низкого."],
+["Вид теплообмена между соприкасающимися частицами материала или структурными элементами среды называется…",["теплопроводностью","теплопередачей","конвекцией","излучением"],1,"Теплопроводность — теплообмен между соприкасающимися частицами материала."],
+["Распространение тепла вследствие неравномерного нагревания отдельных поверхностей, а также между соприкасающейся поверхностью конструкции с движущейся газообразной или жидкой средой называется…",["теплопроводностью","теплопередачей","конвекцией","излучением"],3,"Это конвекция — теплообмен поверхности с движущейся средой."],
+["Перенос энергии в виде электромагнитных волн между двумя взаимно излучающими поверхностями называется…",["теплопроводностью","теплопередачей","конвекцией","излучением"],4,"Излучение — перенос энергии электромагнитными волнами."],
+["Многолетний режим погоды, характерный для той или иной местности, — это…",["погода","климат","категория природы","метеорологическое явление"],2,"Климат — многолетний режим погоды данной местности."],
+["Совокупность значений метеорологических элементов и атмосферных явлений, наблюдаемых в определённый момент времени в той или иной точке пространства, — это…",["погода","климат","категории природы","метеорологические явления"],1,"Погода — состояние атмосферы в данный момент в данной точке."],
+["Разность каких температур характеризует континентальность климата?",["среднесуточных амплитуд температур воздуха за наиболее жаркий и холодный месяц года","среднемесячных температур наиболее жаркого и наиболее холодного месяцев года","температур воздуха наиболее холодных и жарких суток года","температур воздуха наиболее холодной и жаркой пятидневки года"],2,"Континентальность — разность среднемесячных температур самого жаркого и самого холодного месяцев."],
+["Требования тепловой защиты зданий будут выполнены при одновременном выполнении…",["поэлементного и комплексного требований","поэлементного и санитарно-гигиенического требований","комплексного и санитарно-гигиенического требований","поэлементного, комплексного и санитарно-гигиенического требований"],4,"СП 50.13330 требует одновременного выполнения поэлементного, комплексного и санитарно-гигиенического требований."],
+["Физическая величина, численно равная потерям тепловой энергии единицы отапливаемого объёма через теплозащитную оболочку здания",["удельная характеристика расхода тепловой энергии на отопление и вентиляцию здания","удельная теплозащитная характеристика здания","приведённое сопротивление теплопередаче","условное сопротивление теплопередаче"],2,"Удельная теплозащитная характеристика — потери тепла через оболочку здания на единицу отапливаемого объёма."],
+["Физическая величина, численно равная потерям тепловой энергии единицы отапливаемого объёма здания в единицу времени с учётом воздухообмена и дополнительных тепловыделений",["удельная характеристика расхода тепловой энергии на отопление и вентиляцию здания","удельная теплозащитная характеристика здания","приведённое сопротивление теплопередаче","условное сопротивление теплопередаче"],1,"С учётом воздухообмена и тепловыделений — удельная характеристика расхода тепловой энергии на отопление и вентиляцию."],
+["При температуре внутренней поверхности наружного ограждения меньше температуры точки росы воздуха помещения конденсация влаги будет обнаруживаться…",["с наружной стороны наружного ограждения","внутри наружного ограждения","по всей внутренней поверхности наружного ограждения","периодическая конденсация"],3,"Вся внутренняя поверхность холоднее точки росы — конденсат выпадает по всей поверхности."],
+["Если температура точки росы воздуха помещения меньше температуры на внутренней поверхности наружной стены, но больше минимальной температуры на внутренней поверхности стены, то конденсация влаги будет обнаруживаться…",["с наружной стороны наружного ограждения","внутри наружного ограждения","по всей внутренней поверхности наружного ограждения","периодическая конденсация"],4,"Конденсат выпадает лишь местами (в углах, где температура минимальна) — периодическая конденсация."]
+];
+var LIGHT=[
+["Отношение естественной освещённости в какой-либо точке заданной плоскости внутри помещения светом неба к наружной горизонтальной освещённости светом полностью открытого небосвода",["коэффициент искусственной освещённости","естественная освещённость","коэффициент естественной освещённости","искусственная освещённость"],3,"КЕО e = (Eвн/Eнар)·100% — основная характеристика естественного освещения."],
+["Облучение прямыми солнечными лучами называют…",["инверсия","экзотермия","изотермия","инсоляция"],4,"Инсоляция — облучение прямыми солнечными лучами."],
+["Это формула eN = (Eм/Eн)·100% для определения…",["коэффициента естественной освещённости (КЕО)","геометрического коэффициента естественной освещённости","коэффициента отражения тела","коэффициента пропускания тела"],1,"Это формула коэффициента естественной освещённости (КЕО)."],
+["Излучатель электромагнитной энергии в оптической части спектра:",["источник звука","источник инфразвука","источник света","источник радиоволн"],3,"Источник света излучает электромагнитную энергию оптического диапазона."],
+["Электромагнитные волны в интервале частот, воспринимаемых человеческим глазом",["радиоволны","ультразвук","инфразвук","свет"],4,"Свет — электромагнитные волны, воспринимаемые глазом (примерно 380–780 нм)."],
+["Единица измерения инсоляции",["часы","люкс","люмен","кандела"],1,"Инсоляция нормируется по продолжительности — в часах."],
+["Свет — это…",["совокупность ультрафиолетовых, видимых и инфракрасных излучений, генерируемых источниками естественного и искусственного света","излучение оптической области спектра, которое вызывает биологические, главным образом зрительные реакции","распределение в пространстве сложного излучения в результате его разложения на монохроматические составляющие","ультрафиолетовое излучение"],2,"Свет — излучение оптической области, вызывающее зрительные реакции. Вариант 1 — определение оптического излучения, вариант 3 — спектра."],
+["Ультрафиолетовым называют излучение, у которого…",["длины волн монохроматических составляющих больше длин волн видимого излучения и меньше 1 нм","нижняя граница спектральной области лежит между 380 и 400 нм, верхняя — между 760 и 780 нм","граница спектральной области лежит между 280 и 315 нм","длины волн монохроматических составляющих меньше длин волн видимого излучения и больше 1 нм"],4,"УФ-излучение короче видимого света: λ ≈ 1–400 нм."],
+["Инфракрасным называют излучение, у которого…",["длины волн монохроматических составляющих больше длин волн видимого излучения и меньше 1 мм","нижняя граница спектральной области лежит между 380 и 400 нм, верхняя — между 760 и 780 нм","граница спектральной области лежит между 280 и 315 нм","длины волн монохроматических составляющих меньше длин волн видимого излучения и больше 1 нм"],1,"ИК-излучение длиннее видимого: λ ≈ 780 нм – 1 мм."],
+["Единица оценки светового потока Фv",["кд","лк","лм","ср"],3,"Световой поток Фv измеряется в люменах (лм)."],
+["Единица измерения силы света I",["кд","лк","лм","кд/м²"],1,"Сила света I — в канделах (кд)."],
+["Единица измерения яркости L",["кд","лк","лм","кд/м²"],4,"Яркость L — кд/м²."],
+["Единица измерения освещённости",["кд","лк","лм","кд/м²"],2,"Освещённость E — в люксах (лк)."],
+["Единица оценки коэффициента естественной освещённости (КЕО)",["%","лк","лм","ср"],1,"КЕО — относительная величина, выражается в процентах."],
+["Геометрический КЕО отличается от КЕО тем, что не учитывает…",["потери света в переплётах светопроема, светопропускание материала заполнения светопроема и отделки помещений","свет, отражённый от подстилающего слоя, прилегающего к зданию, свет, отражённый от фасадов противостоящих зданий, и потери света в солнцезащитных устройствах","влияние остекления, отделки помещений и неравномерной яркости небосвода","влияние остекления, отделки помещений и потери света в солнцезащитных устройствах"],1,"Геометрический КЕО учитывает только геометрию: без потерь в переплётах, светопропускания стекла и отделки помещения."],
+["Формула, выражающая закон проекции телесного угла",["eN = (Eм/Eн)·100%","Eм = L·σ","Iθ = I·cosθ","E = Фv/А"],2,"Закон проекции телесного угла: E = L·σ."],
+["Какая из систем не является системой естественного освещения?",["система верхнего освещения","система бокового освещения","система комбинированного освещения","система совмещённого освещения"],4,"Совмещённое освещение — это естественное + искусственное, а не система естественного освещения."],
+["На какое количество групп административных районов по ресурсам светового климата поделена территория нашей страны?",["3","5","7","9"],2,"Территория страны делится на 5 групп административных районов по ресурсам светового климата."],
+["Коэффициент светового климата mN для групп административных районов определяется как…",["отношение максимальной освещённости Eмакс данного района к его средней освещённости Eср","отношение максимальной освещённости Eмакс в наиболее крупном городе данного района к его средней освещённости Eср","отношение максимальной освещённости Eмакс данного района к его минимальной освещённости Eмин","отношение средней освещённости в Москве Eср.М к средней освещённости в данном районе Eср"],4,"mN = Eср.Москва / Eср.района."],
+["При расчёте естественной освещённости основным допущением является…",["полностью раскрытый небосвод","небосвод с облачностью в 4 балла","небосвод с облачностью 8 баллов","пасмурный небосвод"],4,"Расчёт КЕО ведут для пасмурного неба — только диффузный свет, без прямых солнечных лучей."],
+["От чего зависит коэффициент q, учитывающий неравномерную яркость облачного неба?",["от отношения яркости участка неба, видимого через светопроем, к яркости зенитной части неба","от площади светопроема и коэффициента светопропускания материала светопроема","от отношения площади светопроема к площади пола помещения","от отношения яркости участка неба, видимого через светопроем, к яркости внутренних поверхностей ограждений помещения"],1,"q — отношение яркости участка неба, видимого через проём, к яркости зенита неба."],
+["Совокупность условий естественного освещения в той или иной местности",["диффузным освещением","световой постоянной","отражённым освещением","световым климатом"],4,"Световой климат — совокупность условий естественного освещения местности."],
+["Освещение, при котором недостаточное по нормам естественное освещение дополняется искусственным, называется…",["комбинированным","совмещённым","локальным","общим"],2,"Совмещённое освещение — естественное, дополненное искусственным."],
+["Условно принятая горизонтальная поверхность, расположенная на высоте 0,8 м от пола, называется…",["расчётной рабочей поверхностью","рабочей поверхностью","условной рабочей поверхностью","нормируемой рабочей поверхностью"],3,"Условная рабочая поверхность — горизонталь на высоте 0,8 м от пола."],
+["Поперечный разрез посередине помещения, плоскость которого перпендикулярна к плоскости остекления световых проёмов (при боковом освещении), называется…",["рабочим разрезом помещения","характерным разрезом помещения","вертикальным разрезом помещения","поперечным разрезом помещения"],2,"Характерный разрез — поперечный разрез посередине помещения перпендикулярно остеклению."],
+["От каких факторов зависит нормируемое значение коэффициента естественной освещённости в помещении?",["от сложности зрительной работы","от сложности зрительной работы и системы естественного освещения","от площади световых проёмов и площади помещения","от светового климата данного района"],2,"Нормируемый КЕО зависит от разряда зрительной работы и системы освещения."],
+["На какое количество разрядов зрительной работы делятся производственные помещения?",["5","6","7","8"],4,"Зрительные работы делятся на 8 разрядов (I–VIII)."],
+["Какой нормами установлен наименьший эквивалентный размер объекта различия?",["0,05 мм","0,1 мм","0,15 мм","0,2 мм"],3,"Наименьший нормируемый эквивалентный размер объекта различения — 0,15 мм."],
+["Где в помещениях жилых зданий при одностороннем боковом освещении должно быть обеспечено нормируемое значение КЕО?",["в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и плоскости пола на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и условной рабочей поверхности на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке, расположенной в центре помещения на рабочей поверхности","в расчётной точке, расположенной в помещении произвольно"],1,"В жилых зданиях КЕО нормируется на плоскости пола в 1 м от стены, противоположной окнам."],
+["Где в помещениях общественных зданий при одностороннем боковом освещении должно быть обеспечено нормируемое значение КЕО?",["в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и плоскости пола на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и условной рабочей поверхности на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке, расположенной в центре помещения на рабочей поверхности","в расчётной точке, расположенной в помещении произвольно"],2,"В общественных зданиях — на условной рабочей поверхности в 1 м от дальней стены."],
+["Где в помещениях производственных зданий при одностороннем боковом освещении должно быть обеспечено нормируемое значение КЕО?",["в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и плоскости пола на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и условной рабочей поверхности на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке, расположенной в центре помещения на рабочей поверхности","в расчётной точке, расположенной в помещении произвольно"],2,"В производственных зданиях — на условной рабочей поверхности в 1 м от дальней стены."],
+["Где в помещениях любого назначения при двустороннем боковом освещении должно быть обеспечено нормируемое значение КЕО?",["в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и плоскости пола на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и условной рабочей поверхности на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке, расположенной в центре помещения на рабочей поверхности","в расчётной точке, расположенной в помещении произвольно"],3,"При двустороннем боковом освещении нормируемая точка — в центре помещения на рабочей поверхности."],
+["Где в помещениях любого назначения при верхнем или комбинированном естественном освещении должно быть обеспечено нормируемое значение КЕО?",["в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и плоскости пола на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётной точке на пересечении вертикальной плоскости характерного разреза помещения и условной рабочей поверхности на расстоянии 1 м от стены, наиболее удалённой от световых проёмов","в расчётных точках, расположенных на пересечении вертикальной плоскости характерного разреза помещения и условной рабочей поверхности (или пола)","в расчётной точке, расположенной в центре помещения на рабочей поверхности"],3,"При верхнем и комбинированном освещении КЕО нормируется в расчётных точках характерного разреза."],
+["Совмещённое освещение допускается проектировать в помещениях…",["жилых комнатах квартир","гостиничных номерах","групповых и игровых детских дошкольных учреждений","производственных зданий с I–III разрядами зрительных работ"],4,"Совмещённое освещение допускается для производственных зданий с I–III разрядами зрительных работ, но не для жилых комнат."],
+["От каких факторов зависит нормируемое значение искусственного освещения в помещении?",["от сложности зрительной работы и системы освещения","от размеров объекта различия, контраста объекта с фоном, показателя ослеплённости, коэффициента пульсации","от размеров объекта различия, системы освещения, контраста объекта с фоном","от показателя ослеплённости, коэффициента пульсации"],1,"Нормы искусственного освещения зависят от характеристики зрительной работы и системы освещения."],
+["Искусственное освещение в помещении складывается из…",["искусственной и естественной освещённости","прямой и диффузной освещённости","прямой и отражённой от поверхностей ограждений освещённости","прямой, отражённой и рассеянной освещённости"],3,"Освещённость складывается из прямой составляющей и отражённой от поверхностей ограждений."],
+["Результатом предварительного расчёта КЕО при боковом освещении является…",["площадь пола помещения","площадь стен","площадь световых проёмов","площадь фонарей"],3,"При боковом освещении предварительный расчёт даёт требуемую площадь световых проёмов."],
+["Результатом предварительного расчёта КЕО при верхнем освещении является…",["площадь пола помещения","площадь стен","площадь световых проёмов","площадь фонарей"],4,"При верхнем освещении определяют площадь фонарей."],
+["Комбинированное освещение помещений представляет собой…",["разницу между значениями бокового и верхнего освещения помещения","сумму значений бокового и верхнего освещения помещения","произведение значений бокового и верхнего освещения помещения","отношение значений бокового и верхнего освещения помещения"],2,"Комбинированное освещение (верхнее + боковое) — сумма значений КЕО."],
+["Инсоляция — это…",["естественное освещение помещений","искусственное освещение помещений","облучение поверхностей и пространств","естественное и искусственное освещение помещений и пространств"],3,"Инсоляция — облучение поверхностей и пространств прямым солнечным светом."],
+["Какая область оптического спектра имеет оздоровительный эффект облучения поверхностей и пространств?",["ультрафиолетовая","видимая","инфракрасная","рентгеновская"],1,"Оздоровительное (бактерицидное, витаминообразующее) действие имеет ультрафиолет."],
+["Нормативная продолжительность инсоляции в южной зоне в помещениях зданий составляет",["1,5 часа","2 часа","2,5 часа","3 часа"],1,"Южная зона (южнее 48° с.ш.) — не менее 1,5 ч инсоляции в день."],
+["Нормативная продолжительность инсоляции в центральной зоне в помещениях зданий составляет",["1,5 часа","2 часа","2,5 часа","3 часа"],2,"Центральная зона (48–58° с.ш.) — не менее 2 ч."],
+["Нормативная продолжительность инсоляции в северной зоне в помещениях зданий составляет",["1,5 часа","2 часа","2,5 часа","3 часа"],3,"Северная зона (севернее 58° с.ш.) — не менее 2,5 ч."],
+["Инсоляционный график — это…",["графическая модель небосвода","солнечная карта","карта неба","проекция на горизонтальную плоскость наклонной плоскости сектора небосвода"],1,"Инсоляционный график — графическая модель небосвода с траекториями Солнца."],
+["Расчёт продолжительности инсоляции проводится…",["в расчётной точке в центре помещения","в расчётной точке, наиболее удалённой от светового проёма","в расчётной точке на пересечении горизонтальных углов светового проёма","в расчётной точке на пересечении горизонтальных и вертикального углов светового проёма"],4,"Продолжительность определяют по инсоляционному графику через горизонтальные и вертикальный углы светового проёма."],
+["Расчёт инсоляции проводят…",["на плане помещения","на генеральном плане","на разрезе помещения","на фасаде здания"],1,"Расчёт инсоляции помещений выполняют на плане помещения с нанесёнными расчётными точками."],
+["Расчёт продолжительности инсоляции территории застройки проводят…",["в центре инсолируемой территории участка застройки","в центре инсолируемой половины участков территории","в затеняемой точке территории застройки","в произвольно выбранной точке на территории застройки"],2,"Расчётные точки располагают в центре инсолируемой половины участков территории."],
+["Нормативная продолжительность инсоляции территории застройки",["1,5 часа","2,5 часа","3 часа","4 часа"],3,"Территория застройки должна инсолироваться не менее 3 ч (на 50% площади)."],
+["Солнцезащита является обязательной для помещений, оконные проёмы которых имеют ориентацию на…",["восток","юго-восток","юг","юго-запад"],4,"Солнцезащита обязательна для светопроемов, ориентированных на юго-запад (200–290° горизонта)."]
+];
+var SOUND=[
+["Амплитуда звуковых колебаний определяет…",["громкость","высоту тона","окраску звучания","уровень звукового давления"],1,"Амплитуда колебаний определяет громкость, частота — высоту тона."],
+["Интенсивность звука — это…",["сила звука на единицу площади","звуковая мощность на телесный угол","звуковая мощность на единицу площади","сила звука в единицу времени"],3,"Интенсивность I — звуковая мощность на единицу площади, Вт/м²."],
+["Единица измерения звукового давления",["паскаль","децибел","ватт","м²"],1,"Звуковое давление измеряется в паскалях (Па)."],
+["Единица измерения звукового давления",["паскаль","децибел","ньютон","ватт"],1,"Звуковое давление — в паскалях; децибелы — для уровней."],
+["Единица измерения уровня звукового давления",["паскаль","децибел","ньютон","ватт"],2,"Уровень звукового давления Lp — логарифмическая величина, в дБ."],
+["Единица измерения мощности звука",["паскаль","децибел","ньютон","ватт"],4,"Мощность звука W — в ваттах."],
+["Единица измерения уровня звуковой мощности",["паскаль","децибел","ньютон","ватт"],2,"Уровень звуковой мощности — в децибелах."],
+["Единица измерения интенсивности звука",["паскаль","децибел","ватт","Вт/м²"],4,"Интенсивность звука — Вт/м²."],
+["Единица измерения уровня интенсивности звука",["паскаль","децибел","ватт","Вт/м²"],2,"Уровень интенсивности — в децибелах."],
+["Порог слышимости",["0 дБ","10 дБ","20 дБ","30 дБ"],1,"Порог слышимости принят за 0 дБ (p₀ = 2·10⁻⁵ Па)."],
+["Болевой порог слышимости",["0 дБ","100 дБ","120 дБ","180 дБ"],3,"Болевой порог — около 120–140 дБ; из предложенных вариантов — 120 дБ."],
+["Источник воздушного шума",["щёлканье выключателя","шум потока в водопроводных трубах","ходьба по перекрытию","телевизор"],4,"Телевизор излучает шум в воздух — воздушный шум. Ходьба — ударный, трубы — структурный."],
+["Источник структурного шума",["щёлканье выключателя","шум потока в водопроводных трубах","ходьба по перекрытию","телевизор"],2,"Шум потока в трубах передаётся по конструкциям — структурный шум. Ходьба по перекрытию — ударный."],
+["Время реверберации тем больше,…",["чем меньше объём помещения","чем больше объём помещения","чем больше частота звука","чем меньше частота звука"],2,"T ≈ 0,161·V/A — чем больше объём, тем дольше реверберация."],
+["В каких помещениях требуется малое время реверберации?",["жилые комнаты","лекционные залы","залы для камерной музыки","концертные залы"],2,"Для разборчивости речи в лекционных залах нужно малое время реверберации."],
+["Звуки, в которых уровень спектра постоянен на всех частотах, называют…",["розовый шум","голубой шум","белый шум","тишина"],3,"Белый шум — равномерный спектр на всех частотах."],
+["Явление послезвучания называется…",["реверберация","прострация","постакустика","поствибрация"],1,"Послезвучание после выключения источника — реверберация."],
+["Переменное избыточное давление, возникающее в среде при прохождении звуковой волны",["звуковая плотность","звуковое ощущение","звуковое давление","болевой порог"],3,"Звуковое давление — переменное избыточное давление в среде при прохождении волны."],
+["Звуковая энергия, излучаемая источником звука в единицу времени по всем направлениям",["звуковая плотность","звуковое давление","звуковая мощность","звуковое поглощение"],3,"Звуковая мощность — энергия, излучаемая в единицу времени по всем направлениям."],
+["Звуковая мощность, приходящаяся на единицу площади",["плотность звука","сила звука","интенсивность звука","звуковой поток"],3,"Интенсивность — мощность на единицу площади."],
+["Как изменяется скорость звука с повышением температуры?",["возрастает","снижается","не изменяется","стремится к нулю"],1,"c ≈ 331 + 0,6·t — с ростом температуры скорость звука растёт."],
+["Частота, при которой длина проекции падающей волны совпадает с длиной волны изгибной волны в конструкции, называется…",["пограничная частота","граничная частота","частота совпадений","сопряжённая частота"],2,"Это граничная частота fгр — начало явления волнового совпадения."],
+["Чем сильнее разбиты на отдельные участки поверхности стен и перекрытий, тем время реверберации помещения…",["больше","меньше","стремится к бесконечности","не меняется"],2,"Дробление поверхностей усиливает диффузию и поглощение — реверберация уменьшается."],
+["При полном отражении коэффициент звукопоглощения…",["α = 0","α = 1","α = 1000","α = −1"],1,"При полном отражении поглощённая энергия равна нулю: α = 0."],
+["При полном поглощении коэффициент звукопоглощения…",["α = 0","α = 1","α = 100","α = −1"],2,"При полном поглощении α = 1."],
+["Пористые поглотители только тогда действуют эффективно, когда они имеют…",["маленькие поры","большие поры","открытые поры","закрытые поры"],3,"Эффективны открытые сообщающиеся поры — в них энергия звука рассеивается в тепло."],
+["Параметр, который характеризует степень звукопоглощения помещения",["эквивалентный объём звукопоглощения А","площадь звукопоглощения А","объём звукопоглощения А","эквивалентная площадь звукопоглощения А"],4,"A = ΣαᵢSᵢ — эквивалентная площадь звукопоглощения."],
+["Единица измерения эквивалентной площади звукопоглощения помещения А",["дБ","м²","%","безразмерная величина"],2,"Эквивалентная площадь звукопоглощения измеряется в м²."],
+["На высоких частотах величина звукоизоляции строительной конструкции по сравнению с низкими частотами должна быть…",["меньше","больше","постоянной","равна нулю"],2,"По закону массы звукоизоляция растёт с частотой — на высоких частотах она больше."],
+["По формуле Сэбина определяется параметр…",["стандартное время реверберации","среднее время реверберации","коэффициент поглощения","коэффициент диффузности"],1,"Формула Сэбина T = 0,161V/A даёт стандартное время реверберации."],
+["По формуле Эйринга определяется параметр…",["стандартное время реверберации","среднее время реверберации","коэффициент поглощения","коэффициент диффузности"],2,"Формула Эйринга даёт среднее время реверберации."],
+["По формуле Миллингтона определяется параметр…",["стандартное время реверберации","среднее время реверберации","коэффициент поглощения","коэффициент диффузности"],2,"Формула Миллингтона также определяет среднее время реверберации."],
+["Для расчёта времени реверберации формула Сэбина применяется тогда, когда средний коэффициент звукопоглощения помещения…",["αср < 0,2","αср = 0,2","αср ≥ 0,2","коэффициенты звукопоглощения поверхностей существенно различаются"],1,"Сэбин применим для «глухих» помещений: αср < 0,2."],
+["Для расчёта времени реверберации формула Эйринга применяется тогда, когда средний коэффициент звукопоглощения помещения…",["αср < 0,2","αср = 0,2","αср ≥ 0,2","коэффициенты звукопоглощения поверхностей существенно различаются"],3,"Эйринг — для помещений со значительным поглощением: αср ≥ 0,2."],
+["Для расчёта времени реверберации формула Миллингтона применяется тогда, когда…",["αср < 0,2","αср = 0,2","αср ≥ 0,2","коэффициенты звукопоглощения поверхностей существенно различаются"],4,"Миллингтон — когда коэффициенты звукопоглощения поверхностей существенно различаются."],
+["Основным критерием оценки акустического качества лекционных залов является…",["разборчивость речи","высокое звукопоглощение","большое время реверберации","полнота звучания"],1,"Для речи главное — разборчивость."],
+["Основным критерием оценки акустического качества залов драматических театров является…",["разборчивость речи","высокое звукопоглощение","большое время реверберации","полнота звучания"],1,"В драматических театрах главное — разборчивость речи актёров."],
+["Наибольшее время реверберации требуется в залах…",["лекционных","драматических театрах","концертных","спортивных"],3,"Концертным залам нужно наибольшее время реверберации — полнота звучания музыки."],
+["Для хорошей разборчивости речи требуется время реверберации…",["большое","малое","не имеет значения","любое"],2,"Малое время реверберации — слоги не «наслаиваются» друг на друга."],
+["Для хорошего звучания музыки время реверберации требуется…",["большое","малое","не имеет значения","любое"],1,"Музыке нужно большое время реверберации — слитность и полнота звучания."],
+["При каком звуковом давлении возникает болевой порог у человека?",["0,02·10² Па","0,2·10² Па","2·10² Па","2·10³ Па"],3,"Болевому порогу соответствует p ≈ 200 Па = 2·10² Па."],
+["При каком уровне интенсивности звука возникает болевой порог у человека?",["10 Вт/м²","10² Вт/м²","10³ Вт/м²","10⁴ Вт/м²"],2,"Болевой порог: I ≈ 100 Вт/м² = 10² Вт/м² (уровень около 140 дБ)."],
+["Звуковое давление, соответствующее порогу слышимости",["2·10⁻² Па","2·10⁻³ Па","2·10⁻⁴ Па","2·10⁻⁵ Па"],4,"Порог слышимости: p₀ = 2·10⁻⁵ Па на частоте 1000 Гц."],
+["Упругие свойства материала характеризует…",["модуль деформации","модуль упругости (Юнга)","коэффициент упругости","коэффициент деформации"],2,"Упругость материала характеризует модуль упругости E (модуль Юнга)."],
+["Десятая часть логарифмической единицы отношения двух величин, например интенсивностей звука",["децибел","бел","паскаль","деципаскаль"],1,"Децибел — десятая часть бела (логарифмической единицы отношения величин)."],
+["Что из перечисленного относится к недостаткам пористых материалов?",["лёгкие","высокая водопроницаемость","высокое звукопоглощение","высокий воздухо- и влагообмен"],2,"Высокая водопроницаемость — недостаток пористых материалов."],
+["Наименьшая скорость распространения звука в…",["резине","бетоне","кирпиче","дереве"],1,"В резине звук распространяется медленнее всего (примерно 40–150 м/с)."],
+["Какой тип волн распространяется в воздухе и жидкостях?",["продольные","изгибные","поперечные","смешанные"],1,"В газах и жидкостях распространяются только продольные волны."],
+["Средний поток звуковой энергии, проходящий в единицу времени через единичную поверхность, нормальную к направлению распространения звуковой волны, называется…",["звуковым давлением p, Па","уровнем звукового давления Lp, дБ","интенсивностью звука I, Вт/м²","мощностью звука W, Вт"],3,"Это определение интенсивности звука I, Вт/м²."],
+["Колебания с частотой меньше 16 Гц называются…",["инфразвуком","низкочастотными","среднечастотными","ультразвуком"],1,"Ниже 16 Гц — инфразвук."],
+["Колебания с частотой выше 20000 Гц называются…",["инфразвуком","низкочастотными","высокочастотными","ультразвуком"],4,"Выше 20 кГц — ультразвук."],
+["Звуки с частотой от 16 Гц до 300 Гц называются…",["инфразвуком","низкочастотными","высокочастотными","ультразвуком"],2,"16–300 Гц — низкие частоты."],
+["Звуки с частотой от 300 Гц до 800 Гц называются…",["низкочастотными","среднечастотными","высокочастотными","ультразвуком"],2,"300–800 Гц — средние частоты."],
+["Звуки с частотой от 800 Гц до 20000 Гц называются…",["низкочастотными","среднечастотными","высокочастотными","ультразвуком"],3,"800–20000 Гц — высокие частоты."],
+["В акустических измерениях и расчётах спектры представляют в полосах звуковых частот шириной…",["узкой полосы","в 1/3 октаву","широкой полосы","не регламентируется"],2,"В акустике спектры представляют в третьоктавных полосах."],
+["В акустических измерениях и расчётах спектры представляют в полосах звуковых частот шириной…",["узкой полосы","широкой полосы","в октаву","не регламентируется"],3,"Также используются октавные полосы частот."],
+["Полоса частот, у которой отношение верхней граничной частоты к нижней равно 2, называется…",["узкополосная","широкополосная","1/3 октавная","октавная"],4,"f₂/f₁ = 2 — октава."],
+["Полоса частот, у которой отношение верхней граничной частоты к нижней равно 1,26, называется…",["узкополосная","широкополосная","1/3 октавная","октавная"],3,"f₂/f₁ = 1,26 (кубический корень из 2) — треть октавы."],
+["Количественно поглощённая звуковая энергия, определяемая как отношение поглощённой звуковой энергии к падающей, называется…",["коэффициентом звукопоглощения","коэффициентом звукопередачи","коэффициентом звукопроницаемости","индексом звукоизоляции"],1,"α = Eпогл/Eпад — коэффициент звукопоглощения."],
+["Какого пути распространения шума в зданиях нет?",["воздушного","ударного","структурного","механического"],4,"Пути распространения: воздушный, структурный, ударный. «Механического» пути нет."],
+["Отношение энергии, прошедшей через конструкцию, к энергии, падающей на неё, называется…",["коэффициентом звукопоглощения","коэффициентом звукопередачи","коэффициентом звукопроницаемости","индексом звукоизоляции"],2,"τ = Eпрош/Eпад — коэффициент звукопередачи."],
+["Изгибные волны возникают в конструкциях, толщина которых…",["меньше 1/6 длины волны изгиба","больше 1/6 длины волны изгиба","меньше длины волны изгиба","совпадает с длиной волны изгиба"],1,"Изгибные волны рассматривают в тонких конструкциях: h < λи/6."],
+["По закону массы при удвоении массы конструкции или частоты её звукоизоляция возрастает на…",["3 дБ","6 дБ","8 дБ","12 дБ"],2,"Закон массы: удвоение массы или частоты → +6 дБ звукоизоляции."],
+["При колебаниях конструкции граничной частотой называют частоту, при которой…",["частота вынужденных колебаний совпадает с частотой собственных колебаний конструкции","частота падающей волны совпадает с частотой изгибной волны","длина изгибной волны равна длине падающей волны","длина изгибной волны равна проекции длины падающей волны"],4,"На граничной частоте длина изгибной волны равна проекции длины падающей волны."],
+["Скорость звука в воздухе равна…",["180 м/с","260 м/с","340 м/с","430 м/с"],3,"Скорость звука в воздухе ≈ 340 м/с (при 20°C)."],
+["Конструкции из одного или нескольких слоёв твёрдых материалов, жёстко связанных между собой по всей площади контакта, называются…",["акустически однослойными","акустически многослойными","акустически связанными","акустически сложными"],1,"Жёстко связанные по всей площади слои работают как акустически однослойная конструкция."],
+["Конструкции из двух или более слоёв твёрдых материалов, разделённых воздушным промежутком или звукоизоляционной прослойкой, называются…",["акустически однослойными","акустически многослойными","акустически связанными","акустически сложными"],2,"Слои, разделённые воздушной или упругой прослойкой, — акустически многослойная конструкция."],
+["Деформативная способность материала звукоизоляционной прослойки ограждающей конструкции зависит от…",["линейной динамической жёсткости звукоизоляционного материала","интенсивности падающего на конструкцию звука","коэффициента звукопоглощения звукоизоляционного материала","коэффициента вибропоглощения звукоизоляционного материала"],1,"Деформативность прослойки зависит от линейной динамической жёсткости материала."],
+["Нормируемыми параметрами звукоизоляции внутренних ограждающих конструкций жилых и общественных зданий являются…",["частотные характеристики изоляции воздушного и ударного шума","эквивалентные и максимальные уровни звука","индексы изоляции воздушного и ударного шума","спектры изоляции воздушного и ударного шумов"],3,"Нормируются индексы изоляции воздушного Rw и ударного Lnw шума."],
+["Поверхностная плотность ограждающей конструкции — это…",["вес конструкции без учёта рёбер и пустот","вес конструкции с учётом её рёбер и пустот","произведение плотности материала конструкции на её площадь","произведение плотности материала конструкции на её толщину"],4,"Поверхностная плотность m = ρ·h, кг/м²."],
+["Какой единицей оценивается уровень звукового давления?",["бел","ватт","паскаль","ньютон"],1,"Уровень звукового давления — логарифмическая величина; из предложенных единиц — бел (дБ = 0,1 Б)."],
+["По характеру спектра шум бывает…",["импульсный","широкополосный","постоянный","колеблющийся"],2,"По характеру спектра шум делят на тональный и широкополосный; остальные варианты — временные характеристики."],
+["Шумовой характеристикой источника шума является…",["уровень звукового давления","уровень интенсивности звука","уровень звуковой мощности","уровень громкости"],3,"Шумовая характеристика источника — уровень звуковой мощности."],
+["В каких полосах частот нормируется звукоизоляция ограждающих конструкций зданий?",["в октавных полосах частот","в третьоктавных полосах частот","в узких полосах частот","в широких полосах частот"],1,"Звукоизоляция нормируется в октавных полосах (расчёт ведётся в третьоктавных)."],
+["Какими параметрами нормируется звукоизоляция ограждающих конструкций зданий?",["индексами изоляции воздушного и ударного шума","требуемой звукоизоляцией воздушного и ударного шума","допустимой звукоизоляцией воздушного и ударного шума","изоляцией воздушного и ударного шума"],1,"Нормируемые параметры — индексы Rw и Lnw."],
+["Каким путём шум передаётся в изолируемое помещение?",["воздушным","механическим","аэродинамическим","турбулентным"],1,"Шум передаётся воздушным путём (а также структурным и ударным)."],
+["Каким путём шум передаётся в изолируемое помещение?",["ударным","механическим","аэродинамическим","турбулентным"],1,"Ударный путь — второй нормируемый путь передачи шума через перекрытия."],
+["Какая ограждающая конструкция называется акустически однослойной?",["конструкция, состоящая из одного материала","конструкция, состоящая из нескольких слоёв твёрдых материалов","конструкция из одного или нескольких слоёв твёрдых материалов, жёстко связанных между собой по всей площади контакта","конструкция из двух и более слоёв твёрдых материалов, разделённых воздушным промежутком или звукоизоляционной прослойкой"],3,"Один или несколько слоёв, жёстко связанных по всей площади контакта."],
+["Какая ограждающая конструкция называется акустически многослойной?",["конструкция из двух и более слоёв твёрдых материалов, разделённых воздушным промежутком или звукоизоляционной прослойкой","конструкция из двух и более слоёв твёрдых материалов, разделённых звукоизоляционной прослойкой","конструкция, состоящая из нескольких слоёв твёрдых материалов","конструкция из одного или нескольких слоёв твёрдых материалов, жёстко связанных между собой по всей площади контакта"],1,"Два и более слоёв, разделённых воздушным промежутком или звукоизоляционной прослойкой."],
+["Какие волны оказывают основное влияние на передачу звука в ограждающих конструкциях?",["продольные","поперечные","изгибные","упругие"],3,"Передачу звука через ограждение определяют изгибные волны."],
+["Величина, равная расстоянию, на которое распространяется звуковая волна за время, равное одному периоду, — это…",["фаза","длина волны","амплитуда","период волны"],2,"λ = c·T — длина волны."],
+["Что формулирует «закон масс»?",["при удвоении массы конструкции или частоты её звукоизоляция возрастает в два раза","при удвоении массы конструкции или частоты её звукоизоляция возрастает на 6 дБ","при удвоении массы конструкции или частоты её звукоизоляция возрастает на 12 дБ","при удвоении массы конструкции или частоты её звукоизоляция остаётся постоянной"],2,"Закон массы: +6 дБ при удвоении массы или частоты."],
+["В каких конструкциях при прохождении звука возникает явление волновых совпадений, при котором интенсивность колебаний резко увеличивается?",["в ограждающих конструкциях любой толщины","в конструкциях, толщина которых меньше 1/6 длины волны изгиба на рассматриваемой частоте","в конструкциях, толщина которых меньше 1/12 длины волны изгиба на рассматриваемой частоте","в несущих ограждающих конструкциях"],2,"Волновое совпадение возникает в тонких конструкциях: h < λи/6."],
+["Какой эффект обеспечивается при устройстве многослойных ограждающих конструкций в сравнении с однослойными?",["максимальный звукоизоляционный эффект","максимальный звукоизоляционный эффект и уменьшение массы конструкции","такой же звукоизоляционный эффект и уменьшение массы конструкции","снижение звукоизоляции и уменьшение массы конструкции"],2,"Многослойные конструкции дают высокий звукоизоляционный эффект при меньшей массе."],
+["В каком случае время реверберации в помещении будет больше?",["чем больше помещение","чем меньше помещение","чем выше частота звука","чем громче источник шума"],1,"Больше объём помещения — больше время реверберации."],
+["Отношение поглощённой звуковой энергии конструкцией к падающей называется…",["коэффициентом звукопередачи","коэффициентом звукопоглощения","коэффициентом потерь","коэффициентом передачи колебаний"],2,"Это коэффициент звукопоглощения α."],
+["При полном отражении звуковой энергии от ограждающей конструкции коэффициент звукопоглощения равен…",["α = 0","α = 1","α = 10","α = 100"],1,"Вся энергия отражается — поглощения нет: α = 0."],
+["При полном поглощении звуковой энергии, падающей на ограждающую конструкцию, коэффициент звукопоглощения будет равен…",["α = 0","α = 1","α = 10","α = 100"],2,"Вся энергия поглощается: α = 1."],
+["Пористые звукопоглощающие материалы только тогда действуют эффективно, когда они имеют…",["открытые поры","закрытые поры","большие поры","малые поры"],1,"Нужны открытые поры, сообщающиеся между собой и с поверхностью."],
+["Произведение коэффициентов звукопоглощения отдельных поверхностей помещения на их площадь называется…",["площадью звукопоглощения","эквивалентной площадью звукопоглощения","поверхностным звукопоглощением","объёмом звукопоглощения"],2,"A = ΣαᵢSᵢ — эквивалентная площадь звукопоглощения."],
+["Область среды, в которой распространяются звуковые волны",["звуковое пространство","звуковая среда","звуковое поле","звуковой фронт"],3,"Звуковое поле — область среды, где распространяются звуковые волны."],
+["Поверхность, через которую проходят частицы среды, совершающие колебания в одной и той же фазе, называют…",["звуковым полем","звуковым пространством","фронтом волны","звуковым фронтом"],3,"Фронт волны — поверхность равной фазы колебаний."],
+["Какая из перечисленных форм не является формой фронта волны?",["плоская","сферическая","шаровая","цилиндрическая"],3,"Формы фронта: плоская, сферическая, цилиндрическая. «Шаровой» формы нет."],
+["Какая из среднегеометрических октавных полос частот не является нормативной?",["250 Гц","500 Гц","1500 Гц","4000 Гц"],3,"Нормативный ряд: 63, 125, 250, 500, 1000, 2000, 4000, 8000 Гц. 1500 Гц в ряд не входит."],
+["С какого объёма зала при расчёте времени реверберации необходимо учитывать поглощение звука в воздухе?",["≤ 5000 м³","~ 7000 м³","~ 9000 м³","≥ 10000 м³"],4,"В больших залах (V ≥ 10000 м³) учитывают затухание звука в воздухе."],
+["С увеличением звукопоглощения помещения время реверберации…",["увеличивается","уменьшается","не меняется","колеблется"],2,"Больше поглощение A — короче реверберация: T ~ V/A."],
+["Временем реверберации помещения называется время, за которое уровень звукового давления после прекращения действия источника шума уменьшается на…",["40 дБ","50 дБ","60 дБ","70 дБ"],3,"Время реверберации — спад уровня звукового давления на 60 дБ."],
+["Что из перечисленного относится к достоинству пористых материалов?",["лёгкие","высокая водопроницаемость","высокое звукопоглощение","высокий воздухо- и влагообмен"],3,"Высокое звукопоглощение — достоинство пористых материалов в акустике."],
+["Какой тип волн распространяется в твёрдых телах?",["изгибные и упругие","продольные и поперечные","поперечные и смешанные","смешанные и стоячие"],2,"В твёрдых телах распространяются продольные и поперечные волны."],
+["Время, за которое совершается одно колебание, называется…",["фазой колебаний","временем реверберации","периодом колебаний","частотой"],3,"Период T — время одного полного колебания."],
+["Максимальное расстояние, на которое отклоняется колеблющееся тело от своего положения равновесия, — это…",["фаза колебаний","амплитуда колебаний","частота колебаний","период колебаний"],2,"Амплитуда — максимальное отклонение от положения равновесия."],
+["Явление, при котором длина изгибной волны в конструкции λи совпадает с проекцией падающей волны λ, называется…",["дифракцией","волновым совпадением","резонансом","наложением волн"],2,"Это явление волнового совпадения."],
+["В каком диапазоне частот при волновом совпадении передача звука через ограждающую конструкцию резко возрастает?",["от 0,8·fгр до fгр","от fгр до 1,26·fгр","от fгр до 2·fгр","от fгр до 4·fгр"],3,"Провал звукоизоляции при волновом совпадении — в диапазоне примерно от fгр до 2·fгр."],
+["Совпадение частоты вынужденных колебаний конструкции с собственными колебаниями вызывает явление…",["дифракции звука","интерференции звука","волновых совпадений","резонанса"],4,"Совпадение частот вынужденных и собственных колебаний — резонанс."],
+["Звуковое поле в замкнутом объёме, образованное отражениями от поверхностей, с равномерным распределением уровня звука по объёму и равновероятностью направлений прихода волн в любую точку, называется…",["диффузным звуковым полем","акустическим полем","прямым звуковым полем","отражённым звуковым полем"],1,"Это диффузное звуковое поле — равномерное по объёму, равновероятное по направлениям."],
+["Наибольшая скорость распространения звука в…",["пенобетоне","бетоне","металле","дереве"],3,"В металле скорость звука максимальна (около 5000–6000 м/с)."],
+["Чем больше плотность материала конструкции, тем скорость звука в материале…",["меньше","не меняется","больше","колеблется"],3,"В плотных жёстких материалах (металл, бетон) звук быстрее, чем в лёгких и мягких (резина, пенобетон)."],
+["Прослойка конструкции, которая благодаря значительной деформативности снижает передачу колебаний от одного слоя твёрдого материала другому по сравнению с жёстким контактом, называется…",["гидроизоляционной","технологической","теплоизоляционной","звукоизоляционной"],4,"Звукоизоляционная прослойка гасит передачу колебаний между слоями."],
+["Индекс изоляции воздушного шума ограждающей конструкции Rw, дБ, определяют путём…",["расчёта изоляции воздушного шума конструкции на частоте 500 Гц","сопоставления расчётной частотной характеристики конструкции с нормативным спектром","арифметического суммирования значений расчётной частотной характеристики конструкции","энергетического суммирования значений расчётной частотной характеристики конструкции"],2,"Rw находят сопоставлением частотной характеристики с нормативным спектром."],
+["Величина изоляции воздушного шума конструкции R, дБ, в третьоктавных полосах частот в диапазоне от 100 до 3150 Гц — это…",["индекс изоляции воздушного шума","частотная характеристика изоляции воздушного шума","шумовая характеристика ограждающей конструкции","предельная изоляция воздушного шума"],2,"Это частотная характеристика изоляции воздушного шума."],
+["При определении индекса изоляции воздушного шума сумма неблагоприятных отклонений частотной характеристики от нормативного спектра должна приближаться, но не превышать величину…",["20 дБ","24 дБ","28 дБ","32 дБ"],4,"Сумма неблагоприятных отклонений должна приближаться к 32 дБ, но не превышать её."],
+["При определении индекса изоляции воздушного шума неблагоприятными отклонениями частотной характеристики от нормативного спектра считают…",["отклонения вниз","отклонения вверх","отклонения и вниз, и вверх","совпадения"],1,"Неблагоприятны отклонения вниз — характеристика ниже нормативного спектра."],
+["При определении индекса изоляции ударного шума неблагоприятными отклонениями частотной характеристики от нормативного спектра считают…",["отклонения вниз","отклонения вверх","отклонения и вниз, и вверх","совпадения"],2,"Для ударного шума неблагоприятны отклонения вверх — уровень выше нормативного."],
+["Звукоизоляция однослойной ограждающей конструкции зависит от…",["частоты резонанса конструкции","плотности материала конструкции","плотности материала конструкции и её толщины","толщины конструкции"],3,"Звукоизоляция однослойной конструкции определяется поверхностной плотностью ρ·h."],
+["В каком диапазоне частот в многослойной ограждающей конструкции возникает явление резонанса?",["в диапазоне инфразвука","в низком диапазоне частот","в среднем диапазоне частот","в высоком диапазоне частот"],2,"Резонанс «масса–упругость–масса» многослойных конструкций лежит на низких частотах."]
+];
+
+/* ==================== сборка банка ==================== */
+var SEC_NAMES=['Теплотехника','Светотехника','Акустика'];
+var SEC_COLORS=[['#D9481F','#FBE9E1'],['#C77E00','#FBF0D9'],['#1F5EDD','#E4EBFB']];
+var NEUTRAL=['#1B1E24','#ECE8DF'];
+var SEC_COUNTS={heat:90,light:50,sound:115,all:255};
+var SEC_KEY_IDX={heat:0,light:1,sound:2};
+var BANK=[];
+[[HEAT,0],[LIGHT,1],[SOUND,2]].forEach(function(pair){
+  pair[0].forEach(function(row){
+    BANK.push({n:BANK.length+1,s:pair[1],q:row[0],o:row[1],a:row[2]-1,e:row[3]});
+  });
+});
+
+/* ==================== утилиты ==================== */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var scrollMode=reduced?'auto':'smooth';
+
+/* ==================== состояние и хранилище ==================== */
+var LS_KEY='fizsreda.v1';
+var settings={shuffleQ:false,shuffleO:false,expAlways:false,sound:true};
+var best={};
+try{
+  var saved=JSON.parse(localStorage.getItem(LS_KEY)||'{}');
+  if(saved&&typeof saved==='object'){
+    if(saved.settings)for(var k in settings)if(typeof saved.settings[k]==='boolean')settings[k]=saved.settings[k];
+    if(saved.best&&typeof saved.best==='object')best=saved.best;
+  }
+}catch(e){}
+function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:settings,best:best}));}catch(e){}}
+
+var sel='heat';
+var run=null;
+var rafId=null;
+
+/* ==================== звук ==================== */
+var AC=null,master=null;
+function ensureAudio(){
+  if(!AC){
+    try{
+      var Ctx=window.AudioContext||window.webkitAudioContext;
+      if(!Ctx)return null;
+      AC=new Ctx();master=AC.createGain();master.gain.value=.35;master.connect(AC.destination);
+    }catch(e){AC=null;return null;}
+  }
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+function tone(f,d,type,t,v){
+  if(!settings.sound)return;
+  var ac=ensureAudio();if(!ac)return;
+  try{
+    var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t||0);
+    o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,s);
+    g.gain.linearRampToValueAtTime(.5*(v==null?1:v),s+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,s+d);
+    o.connect(g);g.connect(master);
+    o.start(s);o.stop(s+d+.05);
+  }catch(e){}
+}
+var sfx={
+  click:function(){tone(500,.05,'sine',0,.35);},
+  correct:function(){tone(660,.09,'sine',0,.9);tone(880,.16,'sine',.07,.9);},
+  wrong:function(){tone(175,.18,'triangle',0,.8);tone(122,.22,'triangle',.06,.7);},
+  finish:function(){tone(523,.12,'sine',0,.8);tone(659,.12,'sine',.09,.8);tone(784,.2,'sine',.18,.8);}
+};
+
+/* ==================== экраны и акцент ==================== */
+var screens={home:$('scrHome'),quiz:$('scrQuiz'),result:$('scrResult')};
+function show(name){
+  for(var k in screens)screens[k].classList.toggle('active',k===name);
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function setAccent(pair){
+  document.documentElement.style.setProperty('--acc',pair[0]);
+  document.documentElement.style.setProperty('--acc-soft',pair[1]);
+}
+function announce(t){$('live').textContent=t;}
+
+/* ==================== меню ==================== */
+var cards=Array.prototype.slice.call(document.querySelectorAll('.scard'));
+function selectSection(key){
+  sel=key;
+  cards.forEach(function(c){
+    var on=c.dataset.sec===key;
+    c.classList.toggle('selected',on);
+    c.setAttribute('aria-checked',on?'true':'false');
+  });
+  setAccent(key==='all'?NEUTRAL:SEC_COLORS[SEC_KEY_IDX[key]]);
+  $('startCount').textContent=SEC_COUNTS[key]+' вопросов';
+}
+cards.forEach(function(c){
+  c.addEventListener('click',function(){sfx.click();selectSection(c.dataset.sec);});
+});
+function refreshBest(){
+  document.querySelectorAll('.sbest').forEach(function(el){
+    var b=best[el.dataset.best];
+    el.textContent=b?('лучший результат '+b.pct+'%'):'';
+  });
+}
+[['togQ','shuffleQ'],['togO','shuffleO'],['togE','expAlways']].forEach(function(pair){
+  var el=$(pair[0]);
+  el.checked=settings[pair[1]];
+  el.addEventListener('change',function(){settings[pair[1]]=el.checked;persist();sfx.click();});
+});
+$('startBtn').addEventListener('click',function(){
+  sfx.click();
+  startRun(sel,buildQueue(sel));
+});
+
+/* ==================== запуск и вопросы ==================== */
+function buildQueue(key){
+  var qs=BANK.filter(function(q){return key==='all'?true:q.s===SEC_KEY_IDX[key];});
+  if(settings.shuffleQ)shuffle(qs);
+  return qs;
+}
+function startRun(mode,queue){
+  if(!queue.length)return;
+  run={mode:mode,queue:queue,source:queue.slice(),idx:0,ok:0,bad:0,wrong:[],answered:false,t0:Date.now(),order:[0,1,2,3],correctPos:0};
+  show('quiz');
+  renderQ();
+}
+function renderStats(bumpOk,bumpBad){
+  var so=$('statOk'),sb=$('statBad');
+  so.textContent='✓ '+run.ok;sb.textContent='✕ '+run.bad;
+  if(bumpOk&&!reduced){so.classList.remove('bump');void so.offsetWidth;so.classList.add('bump');}
+  if(bumpBad&&!reduced){sb.classList.remove('bump');void sb.offsetWidth;sb.classList.add('bump');}
+}
+function setProgress(done){
+  var pct=Math.round(done/run.queue.length*100);
+  $('progFill').style.width=pct+'%';
+  $('progTrack').setAttribute('aria-valuenow',pct);
+}
+function renderQ(){
+  var q=run.queue[run.idx];
+  setAccent(SEC_COLORS[q.s]);
+  $('chipSec').textContent=SEC_NAMES[q.s];
+  $('qNum').textContent=String(run.idx+1).padStart(2,'0')+' / '+run.queue.length;
+  $('qOrig').textContent='№ '+q.n+' в файле'+(run.mode==='errors'?' · работа над ошибками':'');
+  $('qText').textContent=q.q;
+  run.order=settings.shuffleO?shuffle([0,1,2,3]):[0,1,2,3];
+  run.correctPos=run.order.indexOf(q.a);
+  run.answered=false;
+  var box=$('opts');box.innerHTML='';
+  run.order.forEach(function(origIdx,pos){
+    var b=document.createElement('button');
+    b.type='button';b.className='opt';
+    var num=document.createElement('span');num.className='onum';num.textContent=pos+1;
+    var txt=document.createElement('span');txt.className='otext';txt.textContent=q.o[origIdx];
+    var mark=document.createElement('span');mark.className='omark';mark.setAttribute('aria-hidden','true');
+    b.appendChild(num);b.appendChild(txt);b.appendChild(mark);
+    b.addEventListener('click',function(){answer(pos);});
+    box.appendChild(b);
+  });
+  var rv=$('reveal');
+  rv.style.transition='none';rv.classList.remove('show');void rv.offsetHeight;rv.style.transition='';
+  renderStats(false,false);
+  setProgress(run.idx);
+  var card=$('qCard');
+  card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  announce('Вопрос '+(run.idx+1)+' из '+run.queue.length);
+}
+function answer(pos){
+  if(!run||run.answered||pos<0||pos>3)return;
+  run.answered=true;
+  var q=run.queue[run.idx];
+  var good=pos===run.correctPos;
+  var btns=$('opts').children;
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i];b.disabled=true;
+    var mark=b.querySelector('.omark');
+    if(i===run.correctPos){b.classList.add('is-correct');mark.textContent='✓';}
+    else if(i===pos){b.classList.add('is-wrong');mark.textContent='✕';}
+    else b.classList.add('is-dim');
+  }
+  if(good){run.ok++;sfx.correct();}
+  else{run.bad++;run.wrong.push({q:q,picked:q.o[run.order[pos]]});sfx.wrong();}
+  renderStats(good,!good);
+  setProgress(run.idx+1);
+  var fb=$('fb');
+  fb.className='fb '+(good?'good':'bad');
+  $('fbIc').textContent=good?'✓':'✕';
+  $('fbStatusText').textContent=good?'Верно!':'Ошибка';
+  $('fbCorrect').hidden=good;
+  if(!good)$('fbCorrect').textContent='Правильный ответ: '+(run.correctPos+1)+' — '+q.o[q.a];
+  var showExp=!good||settings.expAlways;
+  $('fbExp').hidden=!showExp;
+  if(showExp)$('fbExpText').textContent=q.e;
+  var last=run.idx===run.queue.length-1;
+  $('nextBtn').innerHTML=(last?'Показать результат':'Дальше')+' <span class="arr">→</span>';
+  $('reveal').classList.add('show');
+  announce(good?'Верно.':('Неверно. Правильный ответ: '+q.o[q.a]+'. '+q.e));
+  requestAnimationFrame(function(){
+    var r=$('nextBtn').getBoundingClientRect();
+    if(r.bottom>window.innerHeight-10)$('nextBtn').scrollIntoView({behavior:scrollMode,block:'end'});
+  });
+}
+function next(){
+  if(!run||!run.answered||!screens.quiz.classList.contains('active'))return;
+  run.idx++;
+  if(run.idx>=run.queue.length){finish();}
+  else{sfx.click();renderQ();}
+}
+$('nextBtn').addEventListener('click',next);
+
+/* ==================== результаты ==================== */
+var RING_C=2*Math.PI*52;
+function fmtTime(sec){var m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}
+function finish(){
+  var total=run.queue.length,ok=run.ok,pct=Math.round(ok/total*100);
+  var secs=Math.max(1,Math.round((Date.now()-run.t0)/1000));
+  var tier=pct>=85?['#178A4C','#E4F5EB','Отлично!','Материал усвоен — так держать.']
+        :pct>=65?['#C77E00','#FBF0D9','Хорошо!','Ещё немного практики — и будет отлично.']
+        :pct>=45?['#D9481F','#FBE9E1','Уже неплохо','Пройди работу над ошибками — станет заметно лучше.']
+        :['#D22B2B','#FCE9E7','Нужно повторить','Повтори теорию и попробуй ещё раз — всё получится.'];
+  setAccent([tier[0],tier[1]]);
+  $('resVerdict').textContent=tier[2];
+  $('resSub').textContent=ok+' из '+total+' верно · '+tier[3];
+  $('rStatOk').textContent='✓ '+ok;
+  $('rStatBad').textContent='✕ '+run.bad;
+  $('rStatTime').textContent='время '+fmtTime(secs);
+  var rec=$('resRecord');rec.hidden=true;
+  if(run.mode!=='errors'){
+    var prev=best[run.mode];
+    if(!prev||pct>prev.pct){
+      best[run.mode]={pct:pct};persist();
+      rec.textContent=prev?'★ Новый рекорд!':'★ Результат сохранён';
+      rec.hidden=false;
+    }
+  }
+  /* разбивка по разделам для полного прогона */
+  var bd=$('breakdown');
+  if(run.mode==='all'){
+    var tot=[0,0,0],bad=[0,0,0];
+    run.queue.forEach(function(q){tot[q.s]++;});
+    run.wrong.forEach(function(w){bad[w.q.s]++;});
+    var html='';
+    for(var i=0;i<3;i++){
+      var goodN=tot[i]-bad[i],p=tot[i]?Math.round(goodN/tot[i]*100):0;
+      html+='<div class="brow"><span>'+SEC_NAMES[i]+'</span><span class="btrack"><span class="bfill" data-w="'+p+'" style="background:'+SEC_COLORS[i][0]+'"></span></span><span class="bval">'+goodN+'/'+tot[i]+'</span></div>';
+    }
+    $('bdRows').innerHTML=html;bd.hidden=false;
+  }else bd.hidden=true;
+  /* кнопки */
+  var retry=$('retryBtn');
+  if(run.wrong.length){retry.hidden=false;retry.textContent='Работа над ошибками · '+run.wrong.length;}
+  else retry.hidden=true;
+  /* разбор ошибок */
+  var review=$('review');
+  if(run.wrong.length){
+    $('revCount').textContent='Разбор ошибок · '+run.wrong.length;
+    var rh='';
+    run.wrong.forEach(function(w){
+      rh+='<details class="rev"><summary><span class="revn">№'+w.q.n+'</span><span>'+esc(w.q.q)+'</span></summary><div class="revbody">'
+        +'<div class="revline bad">Ваш ответ: '+esc(w.picked)+'</div>'
+        +'<div class="revline ok">Правильный: '+esc(w.q.o[w.q.a])+'</div>'
+        +'<div class="revexp">'+esc(w.q.e)+'</div></div></details>';
+    });
+    $('revList').innerHTML=rh;review.hidden=false;
+  }else review.hidden=true;
+  show('result');
+  sfx.finish();
+  /* анимация кольца и процента */
+  var ring=$('ringFill'),pctEl=$('resPct');
+  ring.style.transition='none';
+  ring.style.strokeDasharray=RING_C;
+  ring.style.strokeDashoffset=RING_C;
+  void ring.getBoundingClientRect();
+  ring.style.transition='';
+  if(reduced){
+    ring.style.strokeDashoffset=RING_C*(1-pct/100);
+    pctEl.textContent=pct+'%';
+  }else{
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      ring.style.strokeDashoffset=RING_C*(1-pct/100);
+    });});
+    if(rafId)cancelAnimationFrame(rafId);
+    var t0=performance.now(),dur=900;
+    var step=function(t){
+      var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      pctEl.textContent=Math.round(pct*e)+'%';
+      if(p<1)rafId=requestAnimationFrame(step);else rafId=null;
+    };
+    rafId=requestAnimationFrame(step);
+    setTimeout(function(){
+      document.querySelectorAll('.bfill').forEach(function(el){el.style.width=el.dataset.w+'%';});
+    },80);
+  }
+  if(reduced)document.querySelectorAll('.bfill').forEach(function(el){el.style.width=el.dataset.w+'%';});
+  announce('Результат: '+pct+' процентов верных ответов.');
+}
+$('againBtn').addEventListener('click',function(){
+  sfx.click();
+  if(run.mode==='errors'){
+    var qs=run.source.slice();
+    if(settings.shuffleQ)shuffle(qs);
+    startRun('errors',qs);
+  }else startRun(run.mode,buildQueue(run.mode));
+});
+$('retryBtn').addEventListener('click',function(){
+  if(!run||!run.wrong.length)return;
+  sfx.click();
+  var qs=run.wrong.map(function(w){return w.q;});
+  if(settings.shuffleQ)shuffle(qs);
+  startRun('errors',qs);
+});
+$('menuBtn').addEventListener('click',function(){sfx.click();goHome();});
+function goHome(){
+  run=null;
+  refreshBest();
+  selectSection(sel);
+  show('home');
+}
+
+/* ==================== модалка выхода ==================== */
+var modal=$('modal');
+function openModal(){modal.hidden=false;$('mStay').focus();}
+function closeModal(){modal.hidden=true;$('backBtn').focus();}
+$('backBtn').addEventListener('click',function(){sfx.click();openModal();});
+$('mStay').addEventListener('click',function(){sfx.click();closeModal();});
+$('mScrim').addEventListener('click',closeModal);
+$('mQuit').addEventListener('click',function(){sfx.click();modal.hidden=true;goHome();});
+
+/* ==================== звук: кнопка ==================== */
+function renderSound(){
+  var b=$('sndBtn');
+  b.classList.toggle('muted',!settings.sound);
+  b.setAttribute('aria-pressed',settings.sound?'true':'false');
+  b.setAttribute('aria-label',settings.sound?'Выключить звук':'Включить звук');
+  $('sndOn').hidden=!settings.sound;
+  $('sndOff').hidden=settings.sound;
+}
+$('sndBtn').addEventListener('click',function(){
+  settings.sound=!settings.sound;persist();renderSound();
+  if(settings.sound)sfx.click();
+});
+
+/* ==================== клавиатура ==================== */
+document.addEventListener('keydown',function(e){
+  if(!modal.hidden){
+    if(e.key==='Escape'){e.preventDefault();closeModal();}
+    return;
+  }
+  if(!screens.quiz.classList.contains('active')||!run)return;
+  if(e.key>='1'&&e.key<='4'){
+    if(!run.answered){e.preventDefault();answer(+e.key-1);}
+  }else if(e.key==='Enter'||e.key===' '){
+    if(run.answered){e.preventDefault();if(!e.repeat)next();}
+  }
+});
+
+/* ==================== старт ==================== */
+renderSound();
+refreshBest();
+selectSection('heat');
+})();
+</script>
+</body>
+</html>
